@@ -2,7 +2,10 @@
    One modal shell (#demo-modal); each demo = { meta, render(), run(ctx) }.
    Mock data lives in DEMO_DATA, presentation in the render/run functions.
    All sequences are cancelable: every open/reset bumps `runToken` and
-   in-flight timelines check ctx.alive() before each step. */
+   in-flight timelines check ctx.alive() before each step.
+   Four demos are driven by the visitor rather than played back: sales
+   (reply chips), support (chips or free text), analyst (question chips,
+   chart tooltips) and forecast (sliders). The modal footer browses demos. */
 (function () {
   "use strict";
 
@@ -31,26 +34,63 @@
   /* ---------- mock data ---------- */
   var DEMO_DATA = {
     sales: {
-      chat: [
-        { who: "user", text: "We're looking for an automation solution for our sales team." },
-        { who: "ai", text: "Absolutely. How large is your sales team?", fill: null },
-        { who: "user", text: "About 50 people." },
-        { who: "ai", text: "Got it. Are you currently using Salesforce?", fill: "size" },
-        { who: "user", text: "Yes." },
-        { who: "ai", text: "Thanks. Based on that, I think we can help streamline several parts of your sales workflow.", fill: "crm" },
+      // The visitor plays the prospect. Each step is one AI question plus the
+      // replies on offer; `pts` feeds the live lead score (starting at `base`).
+      base: 40,
+      qualifyAt: 75,
+      steps: [
+        {
+          key: "usecase", field: "Use case",
+          ask: "Hi, I'm the sales assistant. What would you most like to improve?",
+          options: [
+            { label: "Sales follow-ups", value: "Sales automation", pts: 14 },
+            { label: "Customer support", value: "Support automation", pts: 12 },
+            { label: "Reporting", value: "Reporting & BI", pts: 9 },
+          ],
+        },
+        {
+          key: "size", field: "Team size",
+          ask: "Got it. How many people would use it?",
+          options: [
+            { label: "Fewer than 10", value: "Under 10 people", pts: 6 },
+            { label: "10 to 50", value: "10–50 people", pts: 11 },
+            { label: "More than 50", value: "50+ people", pts: 15 },
+          ],
+        },
+        {
+          key: "crm", field: "Current tools",
+          ask: "Which tool holds your customer data today?",
+          options: [
+            { label: "Salesforce", value: "Salesforce", pts: 10 },
+            { label: "HubSpot", value: "HubSpot", pts: 10 },
+            { label: "Spreadsheets", value: "Spreadsheets", pts: 6 },
+          ],
+        },
+        {
+          key: "budget", field: "Budget",
+          ask: "Last one. What budget range are you working with?",
+          options: [
+            { label: "Under $5k", value: "Under $5k", pts: 5 },
+            { label: "$5k to $20k", value: "$5k–$20k", pts: 12 },
+            { label: "$20k or more", value: "$20k+", pts: 18 },
+          ],
+        },
       ],
-      fields: [
-        { key: "size", label: "Company size", value: "50 employees" },
-        { key: "usecase", label: "Use case", value: "Sales Automation" },
-        { key: "crm", label: "CRM", value: "Salesforce" },
-        { key: "budget", label: "Budget", value: "$20k–$50k" },
-      ],
-      score: 92,
-      outcome: "<b>Qualified in 40 seconds.</b>&nbsp;15 minutes of discovery handled before a rep ever picks up the phone.",
+      close: {
+        hot: "Thanks. This looks like a strong fit. I can book you 30 minutes with a specialist this week.",
+        warm: "Thanks. I'll send a short guide that matches where you are now, and check back in two weeks.",
+      },
+      outcome: "<b>Qualified in under a minute.</b>&nbsp;Discovery handled before a rep ever picks up the phone.",
+      outcomeWarm: "<b>Sorted in under a minute.</b>&nbsp;Reps only spend time on leads that are ready, and nobody is left without a reply.",
     },
     support: {
+      greeting: "Hi Rahul, I'm the support assistant. What can I help with?",
+      // Typed questions are matched to a scenario by keyword; anything the AI
+      // cannot place goes to the last scenario, a hand-off to a person.
       scenarios: [
         {
+          chip: "Where is my order?",
+          match: /order|arriv|where|track|late|ship|deliver/i,
           customer: "My order hasn't arrived yet.",
           ai: "I found your order #48291. It is currently out for delivery and expected to arrive today.",
           fields: [
@@ -64,6 +104,8 @@
           outcome: "<b>Resolved in 4.2 seconds</b>&nbsp;— no ticket, no queue, no agent time.",
         },
         {
+          chip: "Change my address",
+          match: /address|move|moving|wrong house|change/i,
           customer: "Can I change the delivery address on my order?",
           ai: "Of course. I've updated the delivery address on order #48291 to the new address on your profile — you'll receive a confirmation email shortly.",
           fields: [
@@ -74,7 +116,35 @@
           ],
           confidence: 94,
           checks: ["Customer identified", "Address validated", "Order updated", "Confirmation sent"],
-          outcome: "<b>Second issue resolved automatically.</b>&nbsp;Every routine request handled without your team.",
+          outcome: "<b>Updated without a ticket.</b>&nbsp;Every routine request handled without your team.",
+        },
+        {
+          chip: "I want a refund",
+          match: /refund|return|money back|damaged|broken|cancel/i,
+          customer: "I'd like a refund for a damaged item.",
+          ai: "I'm sorry about that. I've approved a refund of $64.00 for the damaged item on order #48291. It will reach your card in 3 to 5 business days.",
+          fields: [
+            ["Intent", "Refund Request", "acc"],
+            ["Customer", "Rahul Sharma", ""],
+            ["Policy", "Inside 30-day window", "ok"],
+            ["Resolution", "Automated", "ok"],
+          ],
+          confidence: 95,
+          checks: ["Customer identified", "Refund policy checked", "Refund issued", "CRM updated"],
+          outcome: "<b>Refund handled in 6 seconds</b>&nbsp;— inside your policy, with a full audit trail.",
+        },
+        {
+          customer: "",
+          ai: "I want to get this right, so I'm passing you to Priya on our support team. She can already see this conversation, so you won't need to repeat yourself.",
+          fields: [
+            ["Intent", "Needs a person", "warn"],
+            ["Customer", "Rahul Sharma", ""],
+            ["Routed to", "Priya · Tier 2", ""],
+            ["Resolution", "Handed to a human", "warn"],
+          ],
+          confidence: 58,
+          checks: ["Customer identified", "Conversation summarised", "Right team chosen", "Agent notified"],
+          outcome: "<b>Handed over with full context.</b>&nbsp;When the AI isn't sure, it says so and a person takes over.",
         },
       ],
     },
@@ -130,6 +200,17 @@
           series: [9.8, 10.4, 10.9, 11.1, 11.3, 12.4],
           drop: false,
           outcome: "<b>Follow-up answered instantly</b>&nbsp;— your data team never left their real work.",
+        },
+        {
+          q: "Is customer churn getting worse?",
+          kpiLabel: "Monthly churn",
+          from: "1.8%", to: "2.6%", toNum: 2.6, prefix: "", suffix: "%",
+          delta: "+0.8 pts", deltaUp: false,
+          reasons: ["Onboarding drop-off ↑ 19%", "Support wait time doubled", "2 enterprise accounts lost"],
+          rec: "Fix onboarding first: accounts that finish setup in week one churn three times less.",
+          series: [1.8, 1.9, 1.9, 2.1, 2.3, 2.6],
+          drop: true,
+          outcome: "<b>Any question, answered in seconds</b>&nbsp;— without opening a spreadsheet.",
         },
       ],
     },
@@ -252,15 +333,12 @@
     },
     forecast: {
       product: { name: "Wireless Headphones — WH-1042", meta: "Electronics · 4 warehouses" },
-      fields: [
-        ["Current stock", "340 units", ""],
-        ["30-day forecast demand", "510 units", "acc"],
-        ["Projected stock-out", "Sep 24", "warn"],
-        ["Forecast confidence", "92%", "ok"],
-      ],
+      // Inputs to DEMOS.forecast._plan(); `today` is the day of September.
+      stock: 340,
+      baseDemand: 510,
+      today: 4,
+      unitRevenue: 108.24,
       series: [310, 340, 355, 395, 430, 510],
-      rec: "Reorder 400 units by Sep 12 to hold a 98% service level through the seasonal ramp.",
-      outcome: "<b>Stock-out prevented</b>&nbsp;— roughly $18,400 of revenue protected this month.",
     },
     reviews: {
       platforms: ["Google 4.4★ · 128", "Trustpilot 4.7★ · 61", "Yelp 4.1★ · 33"],
@@ -375,18 +453,25 @@
     });
   }
 
-  function openDemo(id) {
+  // Loads a demo into the open modal (also used by previous / next).
+  function showDemo(id) {
     var demo = DEMOS[id];
     if (!demo) return;
     currentId = id;
-    lastFocus = document.activeElement;
     catEl.textContent = demo.cat;
     titleEl.textContent = demo.title;
     descEl.textContent = demo.desc;
+    syncShell();
+    startDemo();
+  }
+
+  function openDemo(id) {
+    if (!DEMOS[id]) return;
+    lastFocus = document.activeElement;
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("dm-lock");
-    startDemo();
+    showDemo(id);
     var closeBtn = document.getElementById("dm-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -410,6 +495,7 @@
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("dm-lock");
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) { /* file:// preview */ }
     setTimeout(function () { if (!overlay.classList.contains("open")) bodyEl.innerHTML = ""; }, 300);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -418,7 +504,13 @@
   document.getElementById("dm-reset").addEventListener("click", function () { if (currentId) startDemo(); });
   overlay.addEventListener("click", function (e) { if (e.target === overlay) closeDemo(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && overlay.classList.contains("open")) closeDemo();
+    if (!overlay.classList.contains("open")) return;
+    if (e.key === "Escape") { closeDemo(); return; }
+    // ← / → browse demos, unless the visitor is typing or dragging a slider
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") stepDemo(1);
+    if (e.key === "ArrowLeft") stepDemo(-1);
   });
 
   /* ---------- shared render helpers ---------- */
@@ -512,7 +604,47 @@
      ================================================================ */
   var DEMOS = {};
 
-  /* ---------- 01 · Sales agent ---------- */
+  /* ---------- conversation helpers (visitor-driven demos) ---------- */
+  // AI line: typing dots, then the text typed out.
+  function aiSay(ctx, chat, label, text) {
+    var t = document.createElement("div");
+    t.innerHTML = chatTyping();
+    t = t.firstChild;
+    chat.appendChild(t);
+    chat.scrollTop = chat.scrollHeight;
+    return ctx.wait(RM ? 40 : 650).then(function () {
+      if (!ctx.alive()) return;
+      t.remove();
+      return ctx.type(addMsg(chat, "ai", label), text);
+    }).then(function () { chat.scrollTop = chat.scrollHeight; });
+  }
+  function userSay(chat, label, text) {
+    addMsg(chat, "user", label).textContent = text; // textContent: visitor text is never parsed as HTML
+  }
+  // Shows reply chips in `host` and resolves with the option the visitor picks.
+  // `host._pick(i)` lets "Answer for me" choose on the visitor's behalf.
+  function askChoice(host, options, hint) {
+    return new Promise(function (resolve) {
+      host.innerHTML = '<span class="dx-reply-hint">' + (hint || "Your reply") + "</span>" +
+        options.map(function (o, i) { return '<button type="button" class="dx-reply" data-reply="' + i + '">' + o.label + "</button>"; }).join("");
+      host.classList.add("on");
+      function pick(i) {
+        host.removeEventListener("click", onClick);
+        host._pick = null;
+        host.classList.remove("on");
+        host.innerHTML = "";
+        resolve(options[i]);
+      }
+      function onClick(e) {
+        var b = e.target.closest("[data-reply]");
+        if (b) pick(+b.getAttribute("data-reply"));
+      }
+      host.addEventListener("click", onClick);
+      host._pick = pick;
+    });
+  }
+
+  /* ---------- 01 · Sales agent (the visitor plays the prospect) ---------- */
   DEMOS.sales = {
     cat: "Sales Automation · Demo 01",
     title: "AI Sales Agent",
@@ -520,99 +652,198 @@
     render: function () {
       var d = DEMO_DATA.sales;
       return '<div class="dx-grid">' +
-        '<div class="dx-panel"><span class="dx-label">' + I.sparkle + 'Live conversation</span><div class="dx-chat" data-chat></div></div>' +
-        '<div class="dx-panel"><span class="dx-label">Lead qualification</span>' +
-        kvRows(d.fields) +
-        '<div class="dx-score"><span class="dx-score-num" data-score>—</span><span class="dx-score-bar"><i data-scorebar></i></span></div>' +
-        '<div class="dx-btn-row"><span class="dx-tag ok" data-qualified style="display:none">' + I.check + 'Qualified Lead</span></div>' +
-        '<div class="dx-btn-row"><button class="dx-btn" data-book style="display:none">' + I.calendar + 'Book Meeting</button></div>' +
-        "</div></div>" + outcomeBar(DEMO_DATA.sales.outcome);
+        '<div class="dx-panel"><span class="dx-label">' + I.sparkle + "Live conversation · you are the prospect</span>" +
+        '<div class="dx-chat dx-chat-fixed" data-chat></div>' +
+        '<div class="dx-replies" data-replies></div>' +
+        '<div class="dx-convo-foot"><button type="button" class="dx-link" data-auto>' + I.zap + "Answer for me</button></div></div>" +
+        '<div class="dx-panel"><span class="dx-label">Lead qualification · updates as you answer</span>' +
+        kvRows(d.steps.map(function (s) { return { key: s.key, label: s.field, value: "—" }; })) +
+        '<div class="dx-score"><span class="dx-score-num" data-score>' + d.base + '/100</span><span class="dx-score-bar"><i data-scorebar style="width:' + d.base + '%"></i></span></div>' +
+        '<div class="dx-btn-row" data-result></div>' +
+        "</div></div>" + outcomeBar(d.outcome);
     },
     run: function (ctx) {
       var d = DEMO_DATA.sales;
       var chat = ctx.qs("[data-chat]");
-      var rows = ctx.qsa(".dx-kv");
-      function fillRow(i) { if (rows[i]) rows[i].classList.add("on"); }
+      var replies = ctx.qs("[data-replies]");
+      var scoreEl = ctx.qs("[data-score]");
+      var bar = ctx.qs("[data-scorebar]");
+      var result = ctx.qs("[data-result]");
+      var autoBtn = ctx.qs("[data-auto]");
+      var labels = { user: "You", ai: "Synaptro Sales AI" };
+      var score = d.base;
+      var auto = false;
+      ctx.qsa(".dx-kv").forEach(function (row) { row.classList.add("wait"); });
       ctx.stage(0);
-      playChat(ctx, chat, d.chat, { user: "Prospect", ai: "Synaptro Sales AI" }, function (line, idx) {
-        if (idx === 1) { ctx.stage(1); fillRow(1); } // use case captured
-        if (idx === 3) fillRow(0); // company size
-        if (idx === 5) { fillRow(2); fillRow(3); }
-      }).then(function () {
+
+      function bestIndex(options) {
+        var best = 0;
+        options.forEach(function (o, i) { if (o.pts > options[best].pts) best = i; });
+        return best;
+      }
+      function autoPick(options) {
+        var pick = replies._pick;
+        if (!auto || !pick) return;
+        ctx.wait(650).then(function () { if (ctx.alive() && replies._pick === pick) pick(bestIndex(options)); });
+      }
+      var pending = null; // options currently on offer
+
+      function step(i) {
         if (!ctx.alive()) return;
+        if (i >= d.steps.length) return finish();
+        var s = d.steps[i];
+        return aiSay(ctx, chat, labels.ai, s.ask).then(function () {
+          if (!ctx.alive()) return;
+          var choice = askChoice(replies, s.options);
+          pending = s.options;
+          autoPick(s.options);
+          return choice;
+        }).then(function (opt) {
+          pending = null;
+          if (!opt || !ctx.alive()) return;
+          userSay(chat, labels.user, opt.label);
+          chat.scrollTop = chat.scrollHeight;
+          if (i === 0) ctx.stage(1);
+          var row = ctx.qs('[data-key="' + s.key + '"]');
+          if (row) { row.querySelector("b").textContent = opt.value; row.classList.add("on"); }
+          score += opt.pts;
+          bar.style.width = score + "%";
+          scoreEl.textContent = score + "/100";
+          return ctx.wait(350).then(function () { return step(i + 1); });
+        });
+      }
+      function finish() {
+        var hot = score >= d.qualifyAt;
         ctx.stage(2);
-        var bar = ctx.qs("[data-scorebar]");
-        if (bar) bar.style.width = d.score + "%";
-        return ctx.count(ctx.qs("[data-score]"), d.score, { suffix: "/100", dur: 1000 });
-      }).then(function () {
-        if (!ctx.alive()) return;
-        var q = ctx.qs("[data-qualified]"); if (q) q.style.display = "";
-        var b = ctx.qs("[data-book]"); if (b) b.style.display = "";
-        return ctx.wait(350);
-      }).then(function () {
-        if (!ctx.alive()) return;
-        showOutcome(ctx);
-      });
+        autoBtn.style.display = "none";
+        return aiSay(ctx, chat, labels.ai, hot ? d.close.hot : d.close.warm).then(function () {
+          if (!ctx.alive()) return;
+          result.innerHTML = hot
+            ? '<span class="dx-tag ok">' + I.check + 'Qualified lead</span><button class="dx-btn" data-book="meeting">' + I.calendar + "Book Meeting</button>"
+            : '<span class="dx-tag warn">Nurture lead</span><button class="dx-btn" data-book="guide">' + I.mail + "Send Case Study</button>";
+          ctx.qs("[data-outcome] span").innerHTML = hot ? d.outcome : d.outcomeWarm;
+          showOutcome(ctx);
+        });
+      }
+      step(0);
+
       ctx.root.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-book]");
-        if (!b) return;
-        b.outerHTML = '<span class="dx-tag ok">' + I.check + "Meeting booked · Tue 11:00 AM</span>";
+        var book = e.target.closest("[data-book]");
+        if (book) {
+          book.outerHTML = '<span class="dx-tag ok">' + I.check +
+            (book.getAttribute("data-book") === "meeting" ? "Meeting booked · Tue 11:00 AM" : "Case study sent · follow-up in 14 days") + "</span>";
+          return;
+        }
+        if (e.target.closest("[data-auto]")) {
+          auto = true;
+          autoBtn.disabled = true;
+          autoBtn.lastChild.textContent = "Answering for you…";
+          if (pending) autoPick(pending);
+        }
       });
     },
   };
 
-  /* ---------- 02 · Support agent ---------- */
+  /* ---------- 02 · Support agent (pick an issue or type your own) ---------- */
   DEMOS.support = {
     cat: "Customer Experience · Demo 02",
     title: "AI Customer Support",
     desc: "Resolve customer questions instantly with an AI agent connected to your business knowledge.",
     render: function () {
+      var d = DEMO_DATA.support;
       return '<div class="dx-grid">' +
-        '<div class="dx-panel"><span class="dx-label">' + I.sparkle + 'Support chat</span><div class="dx-chat" data-chat></div>' +
-        '<div class="dx-btn-row"><button class="dx-btn ghost" data-next style="display:none">Resolve Another Issue ' + I.arrow + "</button></div></div>" +
-        '<div class="dx-panel"><span class="dx-label">AI detected</span><div data-fields></div>' +
-        '<div class="dx-kv on" style="border-bottom:0"><span>Confidence</span><b class="ok" data-conf>—</b></div>' +
+        '<div class="dx-panel"><span class="dx-label">' + I.sparkle + "Support chat · you are the customer</span>" +
+        '<div class="dx-chat dx-chat-fixed" data-chat></div>' +
+        '<div class="dx-replies" data-issues><span class="dx-reply-hint">Pick an issue</span>' +
+        d.scenarios.map(function (s, i) { return s.chip ? '<button type="button" class="dx-reply" data-issue="' + i + '">' + s.chip + "</button>" : ""; }).join("") + "</div>" +
+        '<form class="dx-compose" data-compose><input type="text" name="q" maxlength="140" autocomplete="off" placeholder="…or type your own question" aria-label="Type your own support question">' +
+        '<button class="dx-btn" type="submit">Send</button></form></div>' +
+        '<div class="dx-panel"><span class="dx-label">What the AI understood</span>' +
+        '<p class="dx-empty" data-empty>Ask something on the left. The AI\'s reading of it shows up here.</p>' +
+        "<div data-fields></div>" +
+        '<div class="dx-kv" style="border-bottom:0" data-confrow><span>Confidence</span><b data-conf>—</b></div>' +
         '<div style="margin-top:0.875rem" data-checks></div>' +
         "</div></div>" + outcomeBar("");
     },
-    run: function (ctx, scenarioIdx) {
-      var idx = scenarioIdx || 0;
-      var s = DEMO_DATA.support.scenarios[idx];
+    run: function (ctx) {
+      var d = DEMO_DATA.support;
       var chat = ctx.qs("[data-chat]");
+      var issues = ctx.qs("[data-issues]");
+      var compose = ctx.qs("[data-compose]");
+      var input = compose.querySelector("input");
+      var sendBtn = compose.querySelector("button");
       var fieldsEl = ctx.qs("[data-fields]");
       var checksEl = ctx.qs("[data-checks]");
-      var nextBtn = ctx.qs("[data-next]");
-      chat.innerHTML = ""; fieldsEl.innerHTML = kvRows(s.fields); checksEl.innerHTML = checkList(s.checks);
-      var conf = ctx.qs("[data-conf]"); conf.textContent = "—";
+      var conf = ctx.qs("[data-conf]");
+      var confRow = ctx.qs("[data-confrow]");
+      var empty = ctx.qs("[data-empty]");
       var outcome = ctx.qs("[data-outcome]");
-      outcome.classList.remove("on");
-      outcome.querySelector("span").innerHTML = s.outcome;
-      if (nextBtn) nextBtn.style.display = "none";
-      ctx.stage(0);
-      playChat(ctx, chat, [{ who: "user", text: s.customer }], { user: "Customer", ai: "Support AI" })
-        .then(function () { if (!ctx.alive()) return; ctx.stage(1); return ctx.wait(200); })
-        .then(function () {
+      var labels = { user: "You", ai: "Support AI" };
+      var busy = false;
+
+      function setBusy(b) {
+        busy = b;
+        input.disabled = b;
+        sendBtn.disabled = b;
+        issues.classList.toggle("on", !b);
+      }
+      function scenarioFor(text) {
+        for (var i = 0; i < d.scenarios.length; i++) {
+          if (d.scenarios[i].match && d.scenarios[i].match.test(text)) return d.scenarios[i];
+        }
+        return d.scenarios[d.scenarios.length - 1]; // not sure: hand off to a person
+      }
+      function resolve(text, s) {
+        if (busy || !ctx.alive()) return;
+        setBusy(true);
+        outcome.classList.remove("on");
+        empty.style.display = "none";
+        fieldsEl.innerHTML = "";
+        checksEl.innerHTML = "";
+        confRow.classList.remove("on");
+        conf.textContent = "—";
+        userSay(chat, labels.user, text);
+        chat.scrollTop = chat.scrollHeight;
+        ctx.stage(1);
+        aiSay(ctx, chat, labels.ai, s.ai).then(function () {
           if (!ctx.alive()) return;
-          return playChat(ctx, chat, [{ who: "ai", text: s.ai }], { user: "Customer", ai: "Support AI" });
-        })
-        .then(function () { if (!ctx.alive()) return; ctx.stage(2); return showKvSequential(ctx, fieldsEl); })
-        .then(function () { if (!ctx.alive()) return; return ctx.count(conf, s.confidence, { suffix: "%", dur: 800 }); })
-        .then(function () { if (!ctx.alive()) return; return showChecksSequential(ctx, checksEl); })
-        .then(function () {
+          ctx.stage(2);
+          fieldsEl.innerHTML = kvRows(s.fields);
+          checksEl.innerHTML = checkList(s.checks);
+          return showKvSequential(ctx, fieldsEl, 200);
+        }).then(function () {
           if (!ctx.alive()) return;
+          confRow.classList.add("on");
+          conf.className = s.confidence >= 80 ? "ok" : "warn";
+          return ctx.count(conf, s.confidence, { suffix: "%", dur: 700 });
+        }).then(function () {
+          if (!ctx.alive()) return;
+          return showChecksSequential(ctx, checksEl, 220);
+        }).then(function () {
+          if (!ctx.alive()) return;
+          outcome.querySelector("span").innerHTML = s.outcome;
           showOutcome(ctx);
-          if (nextBtn) nextBtn.style.display = "";
-        });
-      DEMOS.support._idx = idx;
-      DEMOS.support._root = ctx.root;
-      if (!ctx.root._supportWired) {
-        ctx.root._supportWired = true;
-        ctx.root.addEventListener("click", function (e) {
-          if (!e.target.closest("[data-next]")) return;
-          var next = (DEMOS.support._idx + 1) % DEMO_DATA.support.scenarios.length;
-          DEMOS.support.run(makeCtx(DEMOS.support._root), next);
+          setBusy(false);
         });
       }
+
+      setBusy(true);
+      ctx.stage(0);
+      aiSay(ctx, chat, labels.ai, d.greeting).then(function () { if (ctx.alive()) setBusy(false); });
+
+      ctx.root.addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-issue]");
+        if (!chip) return;
+        var s = d.scenarios[+chip.getAttribute("data-issue")];
+        resolve(s.customer, s);
+      });
+      compose.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text || busy) return;
+        input.value = "";
+        resolve(text, scenarioFor(text));
+      });
     },
   };
 
@@ -775,27 +1006,34 @@
     },
   };
 
-  /* ---------- 05 · Data analyst ---------- */
+  /* ---------- 05 · Data analyst (pick a question, hover the chart) ---------- */
   DEMOS.analyst = {
     cat: "Business Intelligence · Demo 05",
     title: "AI Data Analyst",
     desc: "Ask questions about your business data and get instant insights.",
     render: function () {
-      return '<div class="dx-query"><span class="dx-query-box">' + I.search + '<span data-q></span></span>' +
-        '<button class="dx-btn" data-ask>' + I.sparkle + "Ask AI</button></div>" +
+      var qs = DEMO_DATA.analyst.questions;
+      return '<div class="dx-replies dx-suggest on"><span class="dx-reply-hint">Ask a question</span>' +
+        qs.map(function (q, i) { return '<button type="button" class="dx-reply" data-q="' + i + '">' + q.q + "</button>"; }).join("") + "</div>" +
+        '<div class="dx-query"><span class="dx-query-box">' + I.search + '<span class="dx-query-ph" data-qtext>Pick a question above</span></span>' +
+        '<span class="dx-tag" data-state style="display:none"></span></div>' +
         '<div class="dx-grid" style="display:none" data-result>' +
         '<div class="dx-panel"><span class="dx-label" data-kpilabel>Revenue</span>' +
         '<div class="dx-kpi-big"><span class="from" data-from></span><span class="to" data-to>—</span><span class="delta" data-delta></span></div>' +
-        '<svg class="dx-chart-svg" viewBox="0 0 320 150" data-chart></svg></div>' +
+        '<svg class="dx-chart-svg" viewBox="0 0 320 150" data-chart></svg>' +
+        '<p class="dx-chart-hint">Hover a point to read that month.</p></div>' +
         '<div><div class="dx-panel"><span class="dx-label">Top reasons</span><ol class="dx-reasons" data-reasons></ol></div>' +
-        '<div class="dx-panel" style="margin-top:1rem"><span class="dx-label">AI recommendation</span><div class="dx-quote" data-rec></div>' +
-        '<div class="dx-btn-row"><button class="dx-btn ghost" data-again>Ask Another Question ' + I.arrow + "</button></div></div></div>" +
+        '<div class="dx-panel" style="margin-top:1rem"><span class="dx-label">AI recommendation</span><div class="dx-quote" data-rec></div></div></div>' +
         "</div>" + outcomeBar("");
     },
-    _buildChart: function (svgEl, series, drop) {
+    // Line chart shared with the forecast demo.
+    // opts: { fmt(value) -> tooltip text, still: skip the draw-in animation, min/max: fixed y range }
+    _buildChart: function (svgEl, series, drop, opts) {
+      opts = opts || {};
+      var fmt = opts.fmt || function (v) { return String(v); };
       var w = 320, h = 150, padX = 26, padTop = 14, padBot = 24;
-      var min = Math.min.apply(null, series) * 0.94;
-      var max = Math.max.apply(null, series) * 1.04;
+      var min = opts.min !== undefined ? opts.min : Math.min.apply(null, series) * 0.94;
+      var max = opts.max !== undefined ? opts.max : Math.max.apply(null, series) * 1.04;
       var months = ["Apr", "May", "Jun", "Jul", "Aug", "Sep"];
       function x(i) { return padX + (i * (w - padX - 10)) / (series.length - 1); }
       function y(v) { return padTop + (1 - (v - min) / (max - min)) * (h - padTop - padBot); }
@@ -812,73 +1050,112 @@
         var isLast = i === pts.length - 1;
         return '<circle class="rev-dot' + (isLast && drop ? " drop" : "") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (isLast ? 4 : 2.5) + '"/>';
       }).join("");
+      var hits = pts.map(function (p, i) { return '<circle class="rev-hit" data-i="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="14"/>'; }).join("");
       svgEl.innerHTML = '<defs><linearGradient id="dxAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="hsl(243 85% 74%)" stop-opacity="0.28"/><stop offset="100%" stop-color="hsl(243 85% 74%)" stop-opacity="0"/></linearGradient></defs>' +
-        grid + '<path class="rev-area" d="' + area + '"/><path class="rev-line" d="' + line + '"/>' + dots + labels;
-      svgEl.classList.remove("play");
+        '<stop offset="0%" stop-color="hsl(224 100% 76%)" stop-opacity="0.3"/><stop offset="100%" stop-color="hsl(224 100% 76%)" stop-opacity="0"/></linearGradient></defs>' +
+        grid + '<path class="rev-area" d="' + area + '"/><path class="rev-line" d="' + line + '"/>' + dots + labels +
+        '<g class="rev-tip" data-tip style="display:none"><rect y="-9" height="16" rx="4"/><text text-anchor="middle" y="2.5"></text></g>' + hits;
+      svgEl._pts = pts;
+      svgEl._tips = series.map(function (v, i) { return months[i] + " · " + fmt(v); });
+      if (!svgEl._tipWired) {
+        svgEl._tipWired = true;
+        var hide = function () {
+          var tip = svgEl.querySelector("[data-tip]");
+          if (tip) tip.style.display = "none";
+          Array.prototype.forEach.call(svgEl.querySelectorAll(".rev-dot.hot"), function (c) { c.classList.remove("hot"); });
+        };
+        svgEl.addEventListener("pointerover", function (e) {
+          var hit = e.target.closest ? e.target.closest(".rev-hit") : null;
+          hide();
+          if (!hit) return;
+          var i = +hit.getAttribute("data-i");
+          var p = svgEl._pts[i], label = svgEl._tips[i];
+          var tip = svgEl.querySelector("[data-tip]");
+          var tw = label.length * 4.9 + 12;
+          var tx = Math.max(tw / 2 + 2, Math.min(318 - tw / 2, p[0]));
+          var ty = p[1] < 30 ? p[1] + 20 : p[1] - 15;
+          tip.setAttribute("transform", "translate(" + tx.toFixed(1) + " " + ty.toFixed(1) + ")");
+          var rect = tip.querySelector("rect");
+          rect.setAttribute("x", (-tw / 2).toFixed(1));
+          rect.setAttribute("width", tw.toFixed(1));
+          tip.querySelector("text").textContent = label;
+          tip.style.display = "";
+          var dot = svgEl.querySelectorAll(".rev-dot")[i];
+          if (dot) dot.classList.add("hot");
+        });
+        svgEl.addEventListener("pointerleave", hide);
+      }
+      if (opts.still) { svgEl.classList.add("still"); return; }
+      svgEl.classList.remove("still", "play");
       void svgEl.getBoundingClientRect(); // restart CSS animations
       svgEl.classList.add("play");
     },
-    run: function (ctx, qIdx) {
+    run: function (ctx) {
       var self = DEMOS.analyst;
-      var idx = qIdx || 0;
-      var d = DEMO_DATA.analyst.questions[idx];
-      ctx.stage(0);
-      var qEl = ctx.qs("[data-q]");
+      var questions = DEMO_DATA.analyst.questions;
+      var qText = ctx.qs("[data-qtext]");
+      var state = ctx.qs("[data-state]");
       var result = ctx.qs("[data-result]");
-      result.style.display = "none";
       var outcome = ctx.qs("[data-outcome]");
-      outcome.classList.remove("on");
-      outcome.querySelector("span").innerHTML = d.outcome;
-      ctx.type(qEl, d.q);
-      function runAnswer() {
-        ctx.stage(1);
-        var ask = ctx.qs("[data-ask]");
-        ask.disabled = true; ask.innerHTML = "Analyzing…";
-        ctx.wait(RM ? 40 : 1100).then(function () {
+      var chips = ctx.qsa("[data-q]");
+      var busy = false;
+      ctx.stage(0);
+
+      function ask(idx) {
+        if (busy || !ctx.alive()) return;
+        busy = true;
+        var d = questions[idx];
+        chips.forEach(function (b, i) { b.classList.toggle("sel", i === idx); b.disabled = true; });
+        outcome.classList.remove("on");
+        result.style.display = "none";
+        state.style.display = "none";
+        qText.classList.remove("dx-query-ph");
+        qText.textContent = "";
+        ctx.stage(0);
+        ctx.type(qText, d.q).then(function () {
           if (!ctx.alive()) return;
-          ask.disabled = false; ask.innerHTML = I.sparkle + "Ask AI";
+          ctx.stage(1);
+          state.className = "dx-tag";
+          state.textContent = "Analyzing…";
+          state.style.display = "";
+          return ctx.wait(RM ? 40 : 900);
+        }).then(function () {
+          if (!ctx.alive()) return;
           ctx.stage(2);
+          state.className = "dx-tag ok";
+          state.textContent = "Answer ready";
           result.style.display = "";
           ctx.qs("[data-kpilabel]").textContent = d.kpiLabel;
           ctx.qs("[data-from]").textContent = d.from;
           var delta = ctx.qs("[data-delta]");
           delta.textContent = d.delta;
           delta.classList.toggle("up", d.deltaUp);
-          var reasons = ctx.qs("[data-reasons]");
-          reasons.innerHTML = d.reasons.map(function (r) { return "<li><span>" + r + "</span></li>"; }).join("");
+          ctx.qs("[data-reasons]").innerHTML = d.reasons.map(function (r) { return "<li><span>" + r + "</span></li>"; }).join("");
           ctx.qs("[data-rec]").innerHTML = "&ldquo;" + d.rec + "&rdquo;";
-          self._buildChart(ctx.qs("[data-chart]"), d.series, d.drop);
+          self._buildChart(ctx.qs("[data-chart]"), d.series, d.drop, {
+            fmt: function (v) { return d.prefix + v.toFixed(1) + d.suffix; },
+          });
           return ctx.count(ctx.qs("[data-to]"), d.toNum, { prefix: d.prefix, suffix: d.suffix, decimals: 1, dur: 1000 });
         }).then(function () {
           if (!ctx.alive()) return;
-          var items = ctx.qsa("[data-reasons] li");
           var p = Promise.resolve();
-          items.forEach(function (li) {
-            p = p.then(function () { if (!ctx.alive()) return; li.classList.add("on"); return ctx.wait(280); });
+          ctx.qsa("[data-reasons] li").forEach(function (li) {
+            p = p.then(function () { if (!ctx.alive()) return; li.classList.add("on"); return ctx.wait(240); });
           });
           return p;
         }).then(function () {
           if (!ctx.alive()) return;
+          outcome.querySelector("span").innerHTML = d.outcome;
           showOutcome(ctx);
+          busy = false;
+          chips.forEach(function (b) { b.disabled = false; });
         });
       }
-      self._idx = idx;
-      self._root = ctx.root;
-      self._runAnswer = runAnswer;
-      if (!ctx.root._analystWired) {
-        ctx.root._analystWired = true;
-        ctx.root.addEventListener("click", function (e) {
-          if (e.target.closest("[data-ask]")) { if (self._runAnswer) self._runAnswer(); return; }
-          if (e.target.closest("[data-again]")) {
-            var next = (self._idx + 1) % DEMO_DATA.analyst.questions.length;
-            self.run(makeCtx(self._root), next);
-          }
-        });
-      }
-      // auto-run the first answer shortly after opening
-      if (idx === 0) ctx.wait(RM ? 40 : 1300).then(function () { if (ctx.alive()) runAnswer(); });
-      else runAnswer();
+
+      ctx.root.addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-q]");
+        if (chip) ask(+chip.getAttribute("data-q"));
+      });
     },
   };
 
@@ -1361,25 +1638,87 @@
     },
   };
 
-  /* ---------- 14 · Demand forecasting ---------- */
+  /* ---------- 14 · Demand forecasting (drag the sliders) ---------- */
   DEMOS.forecast = {
     cat: "Supply Chain · Demo 14",
     title: "AI Demand Forecasting",
     desc: "Predict demand, prevent stock-outs, and generate purchase orders before it's urgent.",
+    // All numbers on screen come from this one calculation, so the sliders,
+    // chart, inventory rows and purchase order always agree.
+    _plan: function (uplift, lead) {
+      var d = DEMO_DATA.forecast;
+      var demand = Math.round(d.baseDemand * (1 + uplift / 100));
+      var outDay = d.today + Math.round(d.stock / (demand / 30)); // day of September
+      var orderDay = outDay - lead;
+      function day(n) { return n <= 0 ? "Aug " + (31 + n) : n <= 30 ? "Sep " + n : "Oct " + (n - 30); }
+      return {
+        demand: demand,
+        stockOut: day(outDay),
+        orderBy: day(orderDay),
+        late: orderDay <= d.today,
+        qty: Math.ceil((demand * 1.45 - d.stock) / 10) * 10,
+        confidence: Math.round(92 - uplift * 0.2),
+        revenue: Math.round(((demand - d.stock) * d.unitRevenue) / 100) * 100,
+        series: d.series.map(function (v, i) { return Math.round(v * (1 + (uplift / 100) * Math.pow(i / (d.series.length - 1), 2))); }),
+      };
+    },
     render: function () {
       var d = DEMO_DATA.forecast;
       return '<div class="dx-grid">' +
-        '<div class="dx-panel"><span class="dx-label">' + I.search + 'Demand forecast</span>' +
+        '<div class="dx-panel"><span class="dx-label">' + I.search + "Demand forecast</span>" +
         '<div class="dx-row on" style="margin-bottom:0.75rem"><div class="dx-row-main"><b>' + d.product.name + "</b><span>" + d.product.meta + '</span></div><span class="dx-tag" data-fc-state>Forecasting…</span></div>' +
-        '<svg class="dx-chart-svg" viewBox="0 0 320 150" data-chart></svg></div>' +
-        '<div><div class="dx-panel"><span class="dx-label">Inventory position</span>' + kvRows(d.fields) + "</div>" +
+        '<svg class="dx-chart-svg" viewBox="0 0 320 150" data-chart></svg>' +
+        '<div class="dx-controls" data-controls style="display:none">' +
+        '<label class="dx-range"><span>Planned promotion uplift <b data-uplift-out>0%</b></span><input type="range" min="0" max="40" step="5" value="0" data-uplift></label>' +
+        '<label class="dx-range"><span>Supplier lead time <b data-lead-out>12 days</b></span><input type="range" min="5" max="21" step="1" value="12" data-lead></label>' +
+        '<p class="dx-chart-hint">Drag the sliders. The forecast and the order update as you go.</p></div></div>' +
+        '<div><div class="dx-panel"><span class="dx-label">Inventory position</span>' +
+        kvRows([
+          { key: "stock", label: "Current stock", value: d.stock + " units" },
+          { key: "demand", label: "30-day forecast demand", value: "—", cls: "acc" },
+          { key: "stockout", label: "Projected stock-out", value: "—", cls: "warn" },
+          { key: "orderby", label: "Order by", value: "—" },
+          { key: "conf", label: "Forecast confidence", value: "—", cls: "ok" },
+        ]) + "</div>" +
         '<div class="dx-panel" style="margin-top:1rem;display:none" data-recpanel><span class="dx-label">AI recommendation</span>' +
-        '<div class="dx-quote">&ldquo;' + d.rec + '&rdquo;</div>' +
-        '<div class="dx-btn-row"><button class="dx-btn" data-po>' + I.check + "Create Purchase Order</button></div></div></div></div>" +
-        outcomeBar(d.outcome);
+        '<div class="dx-quote" data-rec></div>' +
+        '<div class="dx-btn-row" data-po-row></div></div></div></div>' +
+        outcomeBar("");
     },
     run: function (ctx) {
-      var d = DEMO_DATA.forecast;
+      var self = DEMOS.forecast;
+      var upliftEl = ctx.qs("[data-uplift]");
+      var leadEl = ctx.qs("[data-lead]");
+      var chart = ctx.qs("[data-chart]");
+      var ordered = false;
+
+      function setRow(key, value, cls) {
+        var b = ctx.qs('[data-key="' + key + '"] b');
+        b.textContent = value;
+        if (cls !== undefined) b.className = cls;
+      }
+      function paint(still) {
+        var uplift = +upliftEl.value, lead = +leadEl.value;
+        var p = self._plan(uplift, lead);
+        ctx.qs("[data-uplift-out]").textContent = (uplift ? "+" : "") + uplift + "%";
+        ctx.qs("[data-lead-out]").textContent = lead + " days";
+        setRow("demand", p.demand + " units");
+        setRow("stockout", p.stockOut, p.late ? "red" : "warn");
+        setRow("orderby", p.late ? "Today (expedite)" : p.orderBy, p.late ? "red" : "");
+        setRow("conf", p.confidence + "%");
+        ctx.qs("[data-rec]").innerHTML = "&ldquo;" + (p.late
+          ? "Order " + p.qty + " units today and ask the supplier to expedite. At this lead time the shelf runs empty before new stock lands."
+          : "Reorder " + p.qty + " units by " + p.orderBy + " to hold a 98% service level through the seasonal ramp.") + "&rdquo;";
+        if (!ordered) {
+          ctx.qs("[data-po-row]").innerHTML = '<button class="dx-btn" data-po="' + p.qty + '">' + I.check + "Create Purchase Order · " + p.qty + " units</button>";
+        }
+        ctx.qs("[data-outcome] span").innerHTML = "<b>Stock-out prevented</b>&nbsp;— roughly $" + p.revenue.toLocaleString("en-US") + " of revenue protected this month.";
+        DEMOS.analyst._buildChart(chart, p.series, false, {
+          still: still, min: 280, max: 760,
+          fmt: function (v) { return v + " units"; },
+        });
+      }
+
       ctx.stage(0);
       ctx.wait(600).then(function () {
         if (!ctx.alive()) return;
@@ -1391,19 +1730,28 @@
         var state = ctx.qs("[data-fc-state]");
         state.className = "dx-tag ok";
         state.textContent = "Forecast ready";
-        DEMOS.analyst._buildChart(ctx.qs("[data-chart]"), d.series, false);
+        paint(false);
         return showKvSequential(ctx, ctx.root);
       }).then(function () {
         if (!ctx.alive()) return;
         ctx.qs("[data-recpanel]").style.display = "";
+        ctx.qs("[data-controls]").style.display = "";
         return ctx.wait(300);
       }).then(function () {
         if (!ctx.alive()) return;
         showOutcome(ctx);
       });
+
+      ctx.root.addEventListener("input", function (e) {
+        if (e.target !== upliftEl && e.target !== leadEl) return;
+        ordered = false; // changing the plan re-opens the order
+        paint(true);
+      });
       ctx.root.addEventListener("click", function (e) {
         var b = e.target.closest("[data-po]");
-        if (b) b.outerHTML = '<span class="dx-tag ok">' + I.check + "PO-2210 drafted · 400 units</span>";
+        if (!b) return;
+        ordered = true;
+        b.outerHTML = '<span class="dx-tag ok">' + I.check + "PO-2210 drafted · " + b.getAttribute("data-po") + " units</span>";
       });
     },
   };
@@ -1636,12 +1984,110 @@
     },
   };
 
-  /* ---------- wire up the cards ---------- */
-  document.querySelectorAll(".demo-card").forEach(function (card) {
+  /* ---------- modal footer: browse demos, or ask for this one ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".demo-card"));
+  var order = cards.map(function (c) { return c.getAttribute("data-demo"); }).filter(function (id) { return !!DEMOS[id]; });
+  var foot = document.createElement("footer");
+  foot.className = "dm-foot";
+  foot.innerHTML =
+    '<div class="dm-nav"><button type="button" class="dm-btn-ghost" data-dm-step="-1" aria-label="Previous demo">' + I.arrow + "</button>" +
+    '<span class="dm-count" data-dm-count></span>' +
+    '<button type="button" class="dm-btn-ghost" data-dm-step="1" aria-label="Next demo">' + I.arrow + "</button>" +
+    '<span class="dm-keys" aria-hidden="true">or use ← → keys</span></div>' +
+    '<a class="dm-cta" data-dm-cta href="/contact/">Build this for my business' + I.arrow + "</a>";
+  overlay.querySelector(".dm-modal").appendChild(foot);
+  var countEl = foot.querySelector("[data-dm-count]");
+  var ctaEl = foot.querySelector("[data-dm-cta]");
+
+  function syncShell() {
+    countEl.textContent = order.indexOf(currentId) + 1 + " / " + order.length;
+    ctaEl.href = "/contact/?interest=" + encodeURIComponent(DEMOS[currentId].title);
+    // Keep the address shareable: /ai-demos/?demo=<id> reopens this demo.
+    try { history.replaceState(null, "", currentId && overlay.classList.contains("open") ? "?demo=" + currentId : window.location.pathname); } catch (e) { /* file:// preview */ }
+  }
+  function stepDemo(dir) {
+    if (!currentId || !order.length) return;
+    var i = order.indexOf(currentId);
+    showDemo(order[(i + dir + order.length) % order.length]);
+  }
+  foot.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dm-step]");
+    if (b) stepDemo(+b.getAttribute("data-dm-step"));
+  });
+
+  /* ---------- cards: open, spotlight follows the pointer ---------- */
+  var HANDS_ON = { sales: 1, support: 1, analyst: 1, forecast: 1 };
+  var requestedDemo = new URLSearchParams(window.location.search).get("demo");
+  cards.forEach(function (card) {
     var id = card.getAttribute("data-demo");
+    if (HANDS_ON[id]) {
+      var top = card.querySelector(".demo-card-top");
+      if (top) top.insertAdjacentHTML("beforeend", '<span class="demo-badge">You drive it</span>');
+    }
     card.addEventListener("click", function () { openDemo(id); });
     card.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDemo(id); }
     });
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+    if (requestedDemo === id) {
+      card.focus({ preventScroll: true });
+      openDemo(id);
+    }
   });
+
+  /* ---------- library tools: search + category filters + surprise me ---------- */
+  var search = document.getElementById("demo-search");
+  var count = document.getElementById("demo-count");
+  var tools = document.querySelector(".library-tools");
+  if (!search || !tools) return;
+  var GROUPS = [
+    { id: "all", label: "All" },
+    { id: "sales", label: "Sales", demos: ["sales", "research", "proposal"] },
+    { id: "customers", label: "Customers", demos: ["support", "voice", "reviews", "churn"] },
+    { id: "finance", label: "Finance & risk", demos: ["invoice", "fraud", "forecast"] },
+    { id: "operations", label: "Operations", demos: ["workflow", "document", "email", "meeting", "onboarding", "recruiting"] },
+    { id: "insight", label: "Marketing & data", demos: ["content", "analyst"] },
+  ];
+  var activeGroup = GROUPS[0];
+  var filters = document.createElement("div");
+  filters.className = "demo-filters";
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", "Filter demos by team");
+  filters.innerHTML = GROUPS.map(function (g) {
+    var n = g.demos ? g.demos.filter(function (id) { return order.indexOf(id) > -1; }).length : order.length;
+    return '<button type="button" class="demo-filter" data-group="' + g.id + '" aria-pressed="' + (g === activeGroup) + '">' + g.label + "<span>" + n + "</span></button>";
+  }).join("") + '<button type="button" class="demo-surprise" data-surprise>' + I.sparkle + "Surprise me</button>";
+  tools.insertAdjacentElement("afterend", filters);
+
+  function filterDemos() {
+    var terms = search.value.trim().toLowerCase().split(/\s+/);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var inGroup = !activeGroup.demos || activeGroup.demos.indexOf(card.getAttribute("data-demo")) > -1;
+      var text = card.textContent.toLowerCase();
+      var match = inGroup && terms.every(function (term) { return text.indexOf(term) > -1; });
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    count.textContent = shown ? shown + (shown === 1 ? " workflow" : " workflows") : "No matching workflows. Try another search.";
+  }
+  filters.addEventListener("click", function (e) {
+    if (e.target.closest("[data-surprise]")) {
+      var visible = cards.filter(function (c) { return !c.hidden; });
+      var pool = (visible.length ? visible : cards).map(function (c) { return c.getAttribute("data-demo"); });
+      openDemo(pool[Math.floor(Math.random() * pool.length)]);
+      return;
+    }
+    var btn = e.target.closest("[data-group]");
+    if (!btn) return;
+    activeGroup = GROUPS.filter(function (g) { return g.id === btn.getAttribute("data-group"); })[0];
+    Array.prototype.forEach.call(filters.querySelectorAll("[data-group]"), function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    filterDemos();
+  });
+  search.addEventListener("input", filterDemos);
+  filterDemos();
 })();
