@@ -376,6 +376,177 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "power-bi-vs-tableau",
+    title: "Power BI vs Tableau: Which Dashboard Tool Fits Your Business?",
+    description:
+      "An honest, vendor-neutral comparison of Power BI and Tableau — pricing, learning curve, data sources, and which one we recommend for different business sizes.",
+    category: "Data & BI",
+    date: "2026-08-14",
+    readTime: "7 min read",
+    author: "Synaptro.AI Team",
+    keywords: ["Power BI vs Tableau", "BI dashboards", "data visualization", "business intelligence"],
+    blocks: [
+      {
+        type: "p",
+        text: "Every dashboard project starts with the same question: Power BI or Tableau? Both are excellent. Both will happily visualize your data. And both camps of consultants will tell you theirs is obviously better — usually because it's the one they sell. Here's the comparison we walk clients through, with the biases labeled.",
+      },
+      { type: "h2", text: "Where Power BI wins" },
+      {
+        type: "ul",
+        items: [
+          "Price — dramatically cheaper per user than Tableau, and often effectively bundled if your team already pays for Microsoft 365",
+          "Microsoft ecosystem — native connections to Excel, SharePoint, Teams, Dynamics, and Azure services",
+          "Familiar formulas — DAX has a learning curve, but Excel power-users adapt fast",
+          "Small-team economics — a 10-person company can afford company-wide access",
+        ],
+      },
+      { type: "h2", text: "Where Tableau wins" },
+      {
+        type: "ul",
+        items: [
+          "Visualization depth — more control for complex, exploratory, and custom visuals",
+          "Analyst experience — data exploration feels faster and more fluid for full-time analysts",
+          "Cross-platform neutrality — equally at home on AWS, GCP, or on-prem stacks",
+          "Large-scale governance — mature tooling for organizations with hundreds of dashboard users",
+        ],
+      },
+      { type: "h2", text: "The truth nobody selling licenses tells you" },
+      {
+        type: "p",
+        text: "For most small and mid-sized businesses, the tool choice matters far less than the data underneath it. A beautiful dashboard on top of inconsistent, manually-updated spreadsheets is a beautiful lie. The unglamorous 70% of every BI project is the pipeline: getting clean, deduplicated, automatically-refreshed data out of your apps and into one warehouse. Get that right and either tool will shine.",
+      },
+      {
+        type: "quote",
+        text: "Choose the tool your team will actually open every morning. The best dashboard platform is the one that changes decisions, not the one with the most features.",
+      },
+      { type: "h2", text: "Our default recommendations" },
+      {
+        type: "ul",
+        items: [
+          "Already on Microsoft 365, under ~50 dashboard users → Power BI, almost always",
+          "Dedicated analyst team doing deep exploration → Tableau earns its premium",
+          "Startup on a budget → Power BI, or even a well-built custom React dashboard if you need it embedded in your product",
+          "Unsure → start with a one-dashboard pilot on Power BI; the pipeline work transfers to Tableau if you switch later",
+        ],
+      },
+      {
+        type: "p",
+        text: "We build both — dashboards, the pipelines behind them, and the cloud warehouses underneath (Redshift, Synapse, BigQuery, Snowflake). If you want a recommendation for your specific stack, describe your data sources in a message and we'll tell you which tool we'd pick and why.",
+      },
+    ],
+  },
+  {
+    slug: "launch-online-course-platform",
+    title: "How to Launch an Online Course Platform: Videos, PDFs & Payments",
+    description:
+      "A practical guide for coaching institutes and course creators: what an education platform needs, how video hosting and content protection work, and what it costs.",
+    category: "Web Development",
+    date: "2026-07-25",
+    readTime: "8 min read",
+    author: "Synaptro.AI Team",
+    keywords: ["online course platform", "education website", "sell courses online", "LMS development"],
+    blocks: [
+      {
+        type: "p",
+        text: "Coaching institutes, trainers, and course creators all hit the same wall: you have great content, students who want it, and no good way to deliver it. WhatsApp groups and Google Drive links work until they very much don't — content leaks, payments are manual, and nothing tracks who's actually learning. Here's what a proper course platform involves.",
+      },
+      { type: "h2", text: "The five pieces every course platform needs" },
+      {
+        type: "ul",
+        items: [
+          "Student accounts — logins with role-based access, so each batch sees exactly its own content",
+          "Video delivery — lessons streamed securely, not downloadable files floating around",
+          "Document library — PDFs, notes, and assignments organized per course and batch",
+          "Payments — course sales, EMIs or subscriptions, with automatic access on payment",
+          "Admin panel — YOU upload videos and PDFs, create batches, and manage students without a developer",
+        ],
+      },
+      { type: "h2", text: "The video hosting decision" },
+      {
+        type: "p",
+        text: "Video is where costs and content-protection collide, and there are three honest tiers. Unlisted YouTube/Vimeo embeds: free and unlimited, but determined students can share links — fine for low-stakes content. Protected embeds (Vimeo domain-lock or similar): modest monthly cost, blocks casual sharing — the right call for most institutes. DRM-grade hosting: real protection at real cost — worth it only when your content is the entire business and piracy is an active threat.",
+      },
+      { type: "h2", text: "Buy vs build" },
+      {
+        type: "p",
+        text: "Platforms like Teachable or Graphy get you selling this week for a monthly fee plus, on some plans, a cut of revenue. They're the right choice for testing demand. You outgrow them when you want your own branding and domain to be the product, batch-based cohort features, regional payment options, or to stop paying percentage fees at scale. A custom platform costs more upfront and nothing per-sale forever after.",
+      },
+      {
+        type: "quote",
+        text: "Rent a platform to validate demand. Build your own when the rent starts exceeding the mortgage.",
+      },
+      { type: "h2", text: "What a custom build costs and takes" },
+      {
+        type: "p",
+        text: "A custom education platform — student logins, secure video lessons, PDF library, payments, and a self-service admin panel — typically runs $2,500–$8,000 fixed price and 3–5 weeks with us. Hosting lands around $20–60/month, with 50–100 GB of file storage included and video handled by embeds or dedicated video hosting. You own all the code and every account.",
+      },
+      {
+        type: "p",
+        text: "If you're weighing rented platform vs custom build for your institute, send us your student count and content volume — we'll tell you honestly which side of the line you're on, including when the rented platform is the smarter move for now.",
+      },
+    ],
+  },
+  {
+    slug: "wordpress-vs-custom-website",
+    title: "WordPress vs Custom-Coded Website: The Honest Comparison",
+    description:
+      "When WordPress is genuinely the right choice, when it quietly costs you more than custom code, and how to decide for your business website.",
+    category: "Web Development",
+    date: "2026-06-25",
+    readTime: "6 min read",
+    author: "Synaptro.AI Team",
+    keywords: ["WordPress vs custom website", "custom coded website", "website development", "WordPress alternatives"],
+    blocks: [
+      {
+        type: "p",
+        text: "WordPress powers roughly 4 in 10 websites, so suggesting anything else sounds like consultant-speak for 'pay me more.' Sometimes it is. But having inherited and rescued plenty of WordPress sites, we think the real comparison is less about the price tag and more about the total cost of ownership. Here it is, both directions.",
+      },
+      { type: "h2", text: "The case for WordPress" },
+      {
+        type: "ul",
+        items: [
+          "Cheapest path to launch — themes and page builders make a functional site fast",
+          "Any freelancer can work on it — the talent pool is enormous",
+          "Mature plugin ecosystem — comments, forms, basic e-commerce all exist off-the-shelf",
+          "Best for: content-heavy sites edited daily by non-technical teams, on a tight budget",
+        ],
+      },
+      { type: "h2", text: "The costs that show up later" },
+      {
+        type: "ul",
+        items: [
+          "Security — WordPress and its plugins are the most attacked software on the web; skip an update, inherit a hacked site",
+          "Speed — theme + page builder + 20 plugins routinely produces multi-second load times Google punishes",
+          "Maintenance treadmill — updates, plugin conflicts, and backups are a monthly chore or a monthly invoice",
+          "Plugin lock-in — that $49/year plugin renews forever, times fifteen plugins",
+        ],
+      },
+      { type: "h2", text: "What a modern custom site changes" },
+      {
+        type: "p",
+        text: "A custom-coded static site (the way we build: React + Tailwind, served from a global CDN) has no plugins to update, no database to hack, loads in milliseconds, and hosts for $0–5/month. Content editing still works — a lightweight CMS covers text, photos, and blog posts. The trade-off is honest: a higher one-time build cost, and design changes go through a developer instead of a page builder.",
+      },
+      {
+        type: "quote",
+        text: "WordPress is cheap to launch and expensive to own. Custom is the reverse. Pick based on which decade of costs you care about.",
+      },
+      { type: "h2", text: "Our rule of thumb" },
+      {
+        type: "ul",
+        items: [
+          "Blog-first site, daily publishing, in-house editors → WordPress is defensible",
+          "Business site whose job is to rank and convert → custom static wins on speed, security, and running cost",
+          "Web application with logins and payments → custom, no contest; WordPress plugins buckle here",
+          "Already on WordPress and it works → stay until a redesign is due anyway, then compare honestly",
+        ],
+      },
+      {
+        type: "p",
+        text: "We quote custom sites fixed-price ($600–$1,500 for most business websites, live in about a week). If you're deciding between a WordPress refresh and a rebuild, send us your current site — we'll give you a straight recommendation, including 'keep WordPress' when that's the truth.",
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

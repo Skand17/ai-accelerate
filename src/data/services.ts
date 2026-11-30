@@ -7,6 +7,7 @@ import {
   Cog,
   Globe,
   AppWindow,
+  BarChart3,
   type LucideIcon,
 } from "lucide-react";
 
@@ -14,6 +15,10 @@ export interface Service {
   id: string;
   icon: LucideIcon;
   title: string;
+  /** Short label for the header mega-menu. */
+  menuTitle: string;
+  /** One-line benefit shown in the header mega-menu. */
+  benefit: string;
   shortDescription: string;
   longDescription: string;
   features: string[];
@@ -29,6 +34,8 @@ export const services: Service[] = [
     id: "ai-consulting",
     icon: Brain,
     title: "AI Consulting & Strategy",
+    menuTitle: "AI Consulting",
+    benefit: "Know exactly where AI pays off",
     shortDescription:
       "Find where AI actually pays off in your business — with a prioritized roadmap, not a slide deck.",
     longDescription:
@@ -47,6 +54,8 @@ export const services: Service[] = [
     id: "mvp-development",
     icon: Rocket,
     title: "MVP Development in 15 Days",
+    menuTitle: "MVP in 15 Days",
+    benefit: "Idea to launched product in 15 days",
     shortDescription:
       "From idea to a launched, testable product in 15 days — built with modern stacks and AI-accelerated development.",
     longDescription:
@@ -65,6 +74,8 @@ export const services: Service[] = [
     id: "static-websites",
     icon: Globe,
     title: "Static Website Development",
+    menuTitle: "Static Websites",
+    benefit: "Live in 7 days, hosting from $0",
     shortDescription:
       "Blazing-fast, secure marketing sites and landing pages that load instantly and rank on Google.",
     longDescription:
@@ -84,6 +95,8 @@ export const services: Service[] = [
     id: "dynamic-websites",
     icon: AppWindow,
     title: "Dynamic Website & Web App Development",
+    menuTitle: "Dynamic Websites & Apps",
+    benefit: "Logins, payments & uploads built in",
     shortDescription:
       "Full-featured web applications with user accounts, dashboards, payments, and databases — built to scale.",
     longDescription:
@@ -100,9 +113,35 @@ export const services: Service[] = [
     timeline: "3–8 weeks",
   },
   {
+    id: "data-engineering",
+    icon: BarChart3,
+    title: "Data Engineering & BI Dashboards",
+    menuTitle: "Data & BI Dashboards",
+    benefit: "Power BI & Tableau on live data",
+    shortDescription:
+      "Power BI and Tableau dashboards on clean, automated data pipelines — your whole business in one view.",
+    longDescription:
+      "We turn scattered spreadsheets, app databases, and SaaS exports into a single source of truth: automated data pipelines, cloud data warehouses on AWS, Azure, or GCP, and interactive Power BI or Tableau dashboards your team actually uses to make decisions — refreshed automatically, no more copy-paste reporting.",
+    features: [
+      "Power BI & Tableau dashboard design and development",
+      "ETL/ELT pipelines from your apps, databases & spreadsheets",
+      "Cloud data warehouses: Redshift, Synapse, BigQuery, Snowflake",
+      "Data cleaning, modeling & documentation",
+      "Scheduled refresh, alerts & row-level security",
+    ],
+    outcomes: [
+      "One source of truth instead of ten spreadsheets",
+      "Hours of manual reporting eliminated weekly",
+      "Decisions made on live data, not last month's export",
+    ],
+    timeline: "2–6 weeks",
+  },
+  {
     id: "cloud-devops",
     icon: Cloud,
     title: "Cloud & DevOps",
+    menuTitle: "Cloud & DevOps",
+    benefit: "Lower bills, faster deploys, 99.9% uptime",
     shortDescription:
       "Scalable, cost-optimized infrastructure on AWS, GCP, or Azure — with CI/CD and monitoring done right.",
     longDescription:
@@ -121,6 +160,8 @@ export const services: Service[] = [
     id: "ai-seo",
     icon: Search,
     title: "AI-Powered SEO & LLM Visibility",
+    menuTitle: "AI SEO & LLM Visibility",
+    benefit: "Found on Google, cited by ChatGPT",
     shortDescription:
       "Rank on Google and get cited by ChatGPT, Claude, and Perplexity — search has changed, your SEO should too.",
     longDescription:
@@ -139,6 +180,8 @@ export const services: Service[] = [
     id: "digital-marketing",
     icon: TrendingUp,
     title: "Digital Marketing & Growth",
+    menuTitle: "Digital Marketing",
+    benefit: "Measured on pipeline, not clicks",
     shortDescription:
       "AI-first campaigns across paid, email, and content — measured on pipeline, not impressions.",
     longDescription:
@@ -157,6 +200,8 @@ export const services: Service[] = [
     id: "automation",
     icon: Cog,
     title: "Automation & AI Agents",
+    menuTitle: "Automation & AI Agents",
+    benefit: "Busywork off your team's plate",
     shortDescription:
       "Custom AI agents and workflow automation that eliminate repetitive work across your operations.",
     longDescription:

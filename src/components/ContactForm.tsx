@@ -38,6 +38,7 @@ const serviceOptions = [
   "Dynamic Website / Web App",
   "AI Consulting & Strategy",
   "Automation & AI Agents",
+  "Data Engineering & BI Dashboards (Power BI / Tableau)",
   "AI SEO & LLM Visibility",
   "Digital Marketing",
   "Cloud & DevOps",

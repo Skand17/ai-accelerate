@@ -8,7 +8,7 @@ export const site = {
   legalName: "Synaptro.AI",
   tagline: "Engineering Smarter Decisions",
   url: "https://synaptro.in",
-  email: "Abhishekmis0201@gmail.com",
+  email: "sales@synaptro.in",
   /** Optional scheduling link (Calendly/Cal.com). Leave empty to hide "book a call" buttons that need it. */
   bookingUrl: "",
   location: "India · Serving clients worldwide",

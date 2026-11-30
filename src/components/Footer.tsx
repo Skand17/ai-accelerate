@@ -10,6 +10,7 @@ const footerLinks = {
     { name: "Dynamic Websites & Web Apps", href: "/services/dynamic-website-development" },
     { name: "AI Consulting", href: "/services#ai-consulting" },
     { name: "Automation & AI Agents", href: "/services#automation" },
+    { name: "Data Engineering & BI", href: "/services#data-engineering" },
     { name: "AI SEO & LLM Visibility", href: "/services#ai-seo" },
     { name: "Digital Marketing", href: "/services#digital-marketing" },
     { name: "Cloud & DevOps", href: "/services#cloud-devops" },
