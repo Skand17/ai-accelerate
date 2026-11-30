@@ -2,9 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://synaptro.in/</loc></url>
   <url><loc>https://synaptro.in/about/</loc></url>
-  <url><loc>https://synaptro.in/ai-demos/</loc></url>
+  <url><loc>https://synaptro.in/ai-demos/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://synaptro.in/blog/</loc></url>
-  <url><loc>https://synaptro.in/contact/</loc></url>
+  <url><loc>https://synaptro.in/contact/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://synaptro.in/services/</loc></url>
   <url><loc>https://synaptro.in/blog/ai-seo-llm-visibility-2026/</loc></url>
   <url><loc>https://synaptro.in/blog/business-processes-to-automate-with-ai/</loc></url>
