@@ -11,6 +11,7 @@ Key facts:
 - SEO service covers both Google rankings and AI-assistant visibility (structured data, llms.txt, answer-engine optimization)
 - Interactive demo library: 18 sample AI workflows (sales agent, customer support, data analyst, demand forecasting, document intelligence, voice agent, invoice processing and more) that visitors can try in the browser with sample data
 - Contact: sales@synaptro.in — replies within 24 hours, free 30-minute consultation
+- Book a free 30-minute call: https://calendly.com/skandbuilds/30min
 
 ## Services
 
