@@ -81,6 +81,7 @@
     var wasOpen = document.body.classList.contains("drawer-open");
     document.body.classList.toggle("drawer-open", open);
     drawer.inert = !open;
+    if (!open && drawerServices) showServices(false);
     if (open && closeBtn) closeBtn.focus();
     if (!open && wasOpen && openBtn) openBtn.focus();
     if (openBtn) openBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -105,13 +106,19 @@
   // Expandable services list inside the drawer
   var drawerServicesBtn = document.querySelector("[data-drawer-services]");
   var drawerServices = document.querySelector(".drawer-services");
+  function showServices(open) {
+    drawerServices.classList.toggle("open", open);
+    drawerServices.closest("nav").classList.toggle("in-services", open);
+    drawerServices.inert = !open;
+    drawerServicesBtn.setAttribute("aria-expanded", String(open));
+    drawerServices.closest("nav").scrollTop = 0;
+  }
   if (drawerServicesBtn && drawerServices) {
-    drawerServices.inert = true;
-    drawerServicesBtn.addEventListener("click", function () {
-      var open = drawerServices.classList.toggle("open");
-      drawerServices.inert = !open;
-      drawerServicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    const back = drawerServices.querySelector(".menu-back");
+    showServices(false);
+    drawerServicesBtn.addEventListener("click", () => { showServices(true); back.focus(); });
+    back.addEventListener("click", () => { showServices(false); drawerServicesBtn.focus(); });
+    drawerServices.addEventListener("click", event => { if (event.target.closest("a")) setDrawer(false); });
   }
 
   /* ---------- FAQ accordion (single-open, collapsible) ---------- */

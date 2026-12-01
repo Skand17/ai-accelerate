@@ -47,3 +47,19 @@ Key facts:
 - [Content & media](https://synaptro.in/industries/content-media/): Manage briefs, reviews, publishing, and reporting.
 - [Retail & e-commerce](https://synaptro.in/industries/retail-ecommerce/): Connect storefronts, orders, stock, and support.
 - [Education & training](https://synaptro.in/industries/education/): Connect course discovery, enrolment, and learning.
+- [Hospitality](https://synaptro.in/industries/hospitality/): Booking enquiries, quotes, and front desk handovers.
+- [Logistics and distribution](https://synaptro.in/industries/logistics/): Shipment visibility and delivery exceptions.
+- [Professional services](https://synaptro.in/industries/consulting/): Client intake, project handovers, and delivery capacity.
+
+## Operations guides
+- [Hotel booking enquiries](https://synaptro.in/blog/hotel-booking-enquiries/)
+- [Delivery exceptions](https://synaptro.in/blog/delivery-exception-workflow/)
+- [Client intake](https://synaptro.in/blog/client-intake-handoff/)
+
+## AI workflows and planning resources
+- [Property enquiry follow-up with AI](https://synaptro.in/workflows/property-lead-follow-up/)
+- [AI-assisted content approval](https://synaptro.in/workflows/content-approval/)
+- [AI triage for delivery exceptions](https://synaptro.in/workflows/delivery-exceptions/)
+- [Measuring property enquiry response time](https://synaptro.in/examples/real-estate-response-time/)
+- [Automation savings calculator](https://synaptro.in/tools/automation-savings/)
+- [Real estate CRM, automation, or a custom portal?](https://synaptro.in/blog/real-estate-crm-automation-or-portal/)
