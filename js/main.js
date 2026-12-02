@@ -4,6 +4,33 @@
 (function () {
   "use strict";
 
+  let landingPage = location.pathname;
+  try {
+    const key = "synaptro_landing_path";
+    landingPage = sessionStorage.getItem(key) || landingPage;
+    sessionStorage.setItem(key, landingPage);
+  } catch { /* Storage is optional. */ }
+
+  function track(name, details) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, { landing_path: landingPage, ...details });
+    }
+  }
+  document.addEventListener("demo-completed", function (event) {
+    track("demo_complete", { demo_id: event.detail });
+  });
+  const sampleSteps = [...document.querySelectorAll(".sample-record details")];
+  const inspected = new Set();
+  sampleSteps.forEach(function (step) {
+    step.addEventListener("toggle", function () {
+      if (!step.open || inspected.has(step)) return;
+      inspected.add(step);
+      if (inspected.size === sampleSteps.length) {
+        track("demo_complete", { demo_id: location.pathname.split("/").filter(Boolean).pop() });
+      }
+    });
+  });
+
   var SITE_EMAIL = "sales@synaptro.in";
   var FORMSPREE_URL = "https://formspree.io/f/maewllyl";
 
@@ -281,6 +308,7 @@
       body.set("budget", (fd.get("budget") || "").toString() || "Not specified");
       body.set("message", (fd.get("message") || "").toString().trim());
       body.set("source", form.getAttribute("data-source") || "website");
+      body.set("landing_path", landingPage);
       body.set("page", window.location.href);
       body.set("_subject", "New lead from " + body.get("name") + " — Synaptro.AI");
 
@@ -291,6 +319,7 @@
       })
         .then(function (res) {
           if (!res.ok) throw new Error("Form submission failed (" + res.status + ")");
+          track("generate_lead", { form_source: form.getAttribute("data-source") || "website" });
           form.reset();
           openSuccessModal();
         })
@@ -383,7 +412,8 @@
         form.querySelectorAll('[name="service"]').forEach(function (r) { if (r.value === wanted) r.checked = true; });
       }
       if (interest && message && !message.value) {
-        message.value = "I tried your " + interest.slice(0, 80) + " demo and would like something similar for my business. ";
+        const goal = params.get("goal");
+        message.value = "I would like a scoped quote for " + interest.slice(0, 80) + "." + (goal ? "\nWe would like to measure: " + goal.slice(0, 120) + "." : "") + "\nOur current process: ";
       }
     } catch (e) { /* older browsers: no prefill */ }
     refresh(); grow();

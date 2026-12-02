@@ -1,6 +1,6 @@
 # Synaptro.AI
 
-> Synaptro.AI is an AI-first consulting and development company. We build websites, web applications, and AI systems for startups and growing businesses — including MVPs delivered in 15 days, static business websites live in 7 days, e-commerce stores, education platforms with video/PDF content, AI automation, cloud infrastructure, SEO, and digital marketing. Every project is quoted fixed-price after a free consultation, clients own 100% of the code and all accounts, and every build includes CMS/admin access plus 30 days of post-launch support.
+> Synaptro.AI helps businesses control costs by automating repetitive work and integrating AI into their existing products and services. We build websites, web applications, and AI systems for startups and growing businesses — including MVPs delivered in 15 days, static business websites live in 7 days, e-commerce stores, education platforms with video/PDF content, AI automation, cloud infrastructure, SEO, and digital marketing. Every project is quoted fixed-price after a free consultation, clients own 100% of the code and all accounts, and every build includes CMS/admin access plus 30 days of post-launch support.
 
 Key facts:
 - Flagship offer: MVP development in a fixed 15-day sprint (scoping → design → build → launch)
@@ -11,8 +11,12 @@ Key facts:
 - SEO service covers both Google rankings and AI-assistant visibility (structured data, llms.txt, answer-engine optimization)
 - Interactive demo library: 18 sample AI workflows (sales agent, customer support, data analyst, demand forecasting, document intelligence, voice agent, invoice processing and more) that visitors can try in the browser with sample data
 - Contact: sales@synaptro.in — replies within 24 hours, free 30-minute consultation
+- Book a free 30-minute call: https://calendly.com/skandbuilds/30min
 
 ## Services
+
+- [Business process automation](https://synaptro.in/services/business-process-automation/): Connect the tools your team already uses and cut the time spent copying records, assigning work and chasing replies.
+- [AI integration for existing products and services](https://synaptro.in/services/ai-product-integration/): Add AI-assisted features inside the software your customers already use, from document review in a portal to suggested replies in a support queue.
 
 - [Services overview](https://synaptro.in/services/): All nine services with deliverables, outcomes, and timelines
 - [Static Website Development](https://synaptro.in/services/static-website-development/): Fast, secure business websites and landing pages, live in 7 days
@@ -29,7 +33,6 @@ Key facts:
 - [How to Launch an MVP in 15 Days](https://synaptro.in/blog/launch-mvp-in-15-days/): Our exact sprint process
 - [AI SEO in 2026](https://synaptro.in/blog/ai-seo-llm-visibility-2026/): Ranking on Google and getting cited by AI assistants
 - [10 Business Processes to Automate with AI](https://synaptro.in/blog/business-processes-to-automate-with-ai/): Highest-ROI automation opportunities
-- [Choosing an AI Consulting Partner](https://synaptro.in/blog/choosing-an-ai-consulting-partner/): 12 due-diligence questions
 - [Power BI vs Tableau](https://synaptro.in/blog/power-bi-vs-tableau/): Which dashboard tool fits your business
 - [How to Launch an Online Course Platform](https://synaptro.in/blog/launch-online-course-platform/): Videos, PDFs, payments, and costs
 - [WordPress vs Custom-Coded Website](https://synaptro.in/blog/wordpress-vs-custom-website/): Honest total-cost comparison
