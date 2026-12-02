@@ -26,15 +26,14 @@
     <meta name="twitter:image" content="https://synaptro.in/assets/features/hotel-booking-enquiries.webp">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="/assets/features/hotel-booking-enquiries.webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" media="(min-width: 761px)" crossorigin>
     <link rel="stylesheet" href="/css/styles.css">
     <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 
-    <script defer="" src="https://shown.io/metrics/Bm3BwdmR8r" type="text/javascript"></script>
+    
     <!-- Google tag (gtag.js) -->
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T9KJFV2EQP"></script>
+    
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -106,7 +105,7 @@
     <a class="back-link" href="/blog/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> All articles</a>
     <span class="article-category">Hospitality</span>
     <h1>Turn hotel booking enquiries into confirmed stays</h1>
-    <div class="article-meta"><a href="/about/">Synaptro.AI Team</a><time datetime="2026-12-01">December 1, 2026</time><span>2 min read</span></div><img class="article-photo" src="/assets/features/hotel-booking-enquiries.webp" width="510" height="338" alt="A receptionist assisting a hotel guest">
+    <div class="article-meta"><a href="/about/">Synaptro.AI Team</a><time datetime="2026-12-01">December 1, 2026</time><span>2 min read</span></div><img fetchpriority="high" class="article-photo" src="/assets/features/hotel-booking-enquiries.webp" width="510" height="338" alt="A receptionist assisting a hotel guest">
     <div class="reading-layout"><nav class="article-contents" aria-label="Article contents"><b>In this guide</b><a href="#step-0">Collect the details once</a><a href="#step-1">Put an expiry on each quote</a><a href="#step-2">Give the next shift a queue</a><a href="#step-3">Measure the gaps</a></nav><div class="article-body"><p>Help the front desk track room requests, send timely quotes, and hand confirmed bookings to the arrivals team.</p><h2 id="step-0">Collect the details once</h2><p>Ask for arrival and departure dates, party size, room preferences, and a contact method. Keep those details with the original request so the evening shift can answer without asking the guest to repeat them.</p><h2 id="step-1">Put an expiry on each quote</h2><p>Store the quoted rate, room type, and the time the offer expires. If a guest changes dates, check availability again before sending a revised offer. Leave the decision to hold inventory with the reservations team.</p><h2 id="step-2">Give the next shift a queue</h2><p>At handover, show three lists: guests awaiting a quote, quotes awaiting a reply, and confirmed stays with special requests. Assign an owner and next action to every open request.</p><h2 id="step-3">Measure the gaps</h2><p>For one week, record the time from enquiry to first useful reply. Review unconfirmed quotes with the front desk and distinguish unavailable rooms from enquiries that never received a follow-up.</p><p><a href="/industries/hospitality/">Explore services for hospitality</a></p></div></div>
     <div class="article-cta border-glow card-gradient">
       <h2>Want this done for you?</h2>
@@ -148,7 +147,7 @@
       <p class="footer-copy">© <span data-year="">2026</span> Synaptro.AI. All rights reserved.</p>
     </div>
     <div>
-      <h4>Services</h4>
+      <h2>Services</h2>
       <ul class="footer-links">
         <li><a href="/services/#mvp-development">MVP in 15 Days</a></li>
         <li><a href="/services/static-website-development/">Static Websites</a></li>
@@ -162,7 +161,7 @@
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul class="footer-links">
         <li><a href="/ai-demos/">AI Demos</a></li>
         <li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li>
@@ -172,12 +171,13 @@
       <li><a href="/pricing/">Project pricing</a></li></ul>
     </div>
     <div>
-      <h4>Connect</h4>
+      <h2>Connect</h2>
       <a class="footer-mail" href="mailto:sales@synaptro.in">sales@synaptro.in <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       <a class="footer-mail footer-book" href="https://calendly.com/skandbuilds/30min" target="_blank" rel="noopener">Book a 30-minute call <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       <p class="footer-loc">India · Serving clients worldwide</p>
     </div>
   </div>
+<div class="container campaign-preference" hidden><label><input type="checkbox"> Allow Shown campaign measurement on this browser</label></div>
 </footer>
 
 <div class="mobile-cta-bar"><a class="btn btn-hero btn-block" href="/contact/">Get a Free Consultation</a></div>
