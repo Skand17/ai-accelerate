@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make dashboard filters understandable | Synaptro.AI</title>
+    <meta name="description" content="Display active filters and include them in exported report headers.">
+    <meta name="author" content="Synaptro.AI">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://synaptro.in/blog/make-dashboard-filters-understandable/">
+
+    <meta property="og:title" content="Make dashboard filters understandable | Synaptro.AI">
+    <meta property="og:description" content="Display active filters and include them in exported report headers.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://synaptro.in/blog/make-dashboard-filters-understandable/">
+    <meta property="og:site_name" content="Synaptro.AI">
+    <meta property="og:image" content="https://synaptro.in/assets/notes/make-dashboard-filters-understandable.svg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Make dashboard filters understandable | Synaptro.AI">
+    <meta name="twitter:description" content="Display active filters and include them in exported report headers.">
+    <meta name="twitter:image" content="https://synaptro.in/assets/notes/make-dashboard-filters-understandable.svg">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+
+    <script defer="" src="https://shown.io/metrics/Bm3BwdmR8r" type="text/javascript"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T9KJFV2EQP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T9KJFV2EQP');
+    </script>
+
+  <link rel="stylesheet" href="/css/brand.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Make dashboard filters understandable","description":"Display active filters and include them in exported report headers.","articleSection":"Data and reporting","image":"https://synaptro.in/assets/notes/make-dashboard-filters-understandable.svg","mainEntityOfPage":"https://synaptro.in/blog/make-dashboard-filters-understandable/","datePublished":"2026-12-01","author":{"@type":"Organization","name":"Synaptro.AI","url":"https://synaptro.in"}}</script></head>
+  <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="navbar-logo" href="/" aria-label="Synaptro.AI home">
+      <span class="brand-lockup"><span>Synaptro<span class="brand-ai">.AI</span></span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <a class="nav-link" href="/">Home</a>
+      <div class="mega-wrap">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="services-menu">Services <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div class="mega-menu" id="services-menu">
+          <div class="mega-panel"><div class="menu-directory"><div class="nav-family"><h3>Websites &amp; products</h3><a class="mega-item" href="/services/static-website-development/">Business websites</a><a class="mega-item" href="/services/dynamic-website-development/">Web apps &amp; portals</a><a class="mega-item" href="/services/#mvp-development">MVP development</a></div><div class="nav-family"><h3>Business operations</h3><a class="mega-item" href="/services/#automation">Automation &amp; AI agents</a><a class="mega-item" href="/services/#data-engineering">Data &amp; dashboards</a><a class="mega-item" href="/services/#cloud-devops">Cloud &amp; DevOps</a></div><div class="nav-family"><h3>Strategy &amp; growth</h3><a class="mega-item" href="/services/#ai-consulting">AI consulting</a><a class="mega-item" href="/services/#ai-seo">Search visibility</a><a class="mega-item" href="/services/#digital-marketing">Digital marketing</a></div></div><a class="menu-feature menu-text-feature" href="/ai-demos/"><span>Explore the demo studio</span></a><div class="menu-base"><a href="/services/">All services</a><a href="/contact/">Discuss a project</a></div></div>
+        </div>
+      </div>
+      <a class="nav-link" href="/industries/">Industries</a><a class="nav-link" href="/ai-demos/">AI Demos</a>
+      
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about/">About</a>
+      <a class="nav-link" href="/contact/">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle="" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+      <a class="btn btn-glow-v btn-sm" href="/contact/">Book Free Consultation</a>
+    </div>
+
+    <div class="nav-mobile-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle="" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+      <button class="menu-btn" type="button" data-drawer-open="" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
+    </div>
+  </div>
+</header><figure class="note-cover"><img src="/assets/notes/make-dashboard-filters-understandable.svg" width="768" height="512" alt="Make dashboard filters understandable workflow illustration"><figcaption>Illustrative workflow for this field note</figcaption></figure>
+
+<div class="drawer-backdrop" aria-hidden="true"></div>
+<aside class="drawer" aria-label="Mobile menu" id="mobile-navigation" inert="">
+  <div class="drawer-head">
+    <a class="drawer-logo" href="/" aria-label="Synaptro.AI home"><span class="brand-lockup"><span>Synaptro<span class="brand-ai">.AI</span></span></span></a>
+    <button class="drawer-close" type="button" data-drawer-close="" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile navigation">
+    <a class="drawer-link" href="/">Home</a>
+    <button class="drawer-link active" type="button" data-drawer-services="" aria-expanded="false" aria-controls="mobile-service-list">Services <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+    <div class="drawer-services" id="mobile-service-list"><button type="button" class="menu-back">Back to menu</button><h2>Services</h2><div class="nav-family"><h3>Websites &amp; products</h3><a class="mega-item" href="/services/static-website-development/">Business websites</a><a class="mega-item" href="/services/dynamic-website-development/">Web apps &amp; portals</a><a class="mega-item" href="/services/#mvp-development">MVP development</a></div><div class="nav-family"><h3>Business operations</h3><a class="mega-item" href="/services/#automation">Automation &amp; AI agents</a><a class="mega-item" href="/services/#data-engineering">Data &amp; dashboards</a><a class="mega-item" href="/services/#cloud-devops">Cloud &amp; DevOps</a></div><div class="nav-family"><h3>Strategy &amp; growth</h3><a class="mega-item" href="/services/#ai-consulting">AI consulting</a><a class="mega-item" href="/services/#ai-seo">Search visibility</a><a class="mega-item" href="/services/#digital-marketing">Digital marketing</a></div><a class="mobile-overview" href="/services/">View all services</a></div>
+    <a class="drawer-link" href="/industries/">Industries</a><a class="drawer-link" href="/ai-demos/">AI Demos</a>
+    
+    <a class="drawer-link" href="/blog/">Blog</a>
+    <a class="drawer-link" href="/about/">About</a>
+    <a class="drawer-link" href="/contact/">Contact</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-glow-v btn-block" href="/contact/">Book Free Consultation</a>
+  </div>
+</aside>
+
+<main id="main-content"><article class="usecase container field-note"><header><a class="sector-back" href="/blog/">All guides</a><p class="eyebrow">Data and reporting</p><h1>Make dashboard filters understandable</h1><p class="lead">A manager exports a filtered chart and circulates it as a company total.</p><small>Synaptro.AI · Field note</small></header><section><h2>Change the workflow</h2><p>Display active filters and include them in exported report headers.</p></section><section><h2>Handle the exception</h2><p>Show the date range even when it uses a default setting.</p></section><section class="measure-box"><h2>What to measure</h2><p>Exported reports requiring scope clarification.</p></section><nav class="resource-links" aria-label="Related resources"><a href="/blog/handle-missing-values-in-kpis/">Handle missing values in KPIs</a><a href="/industries/retail-ecommerce/">Industry services</a><a href="/ai-demos/?demo=analyst">Explore the related demo</a></nav></article></main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <a class="footer-logo" href="/" aria-label="Synaptro.AI home"><span class="brand-lockup"><span>Synaptro<span class="brand-ai">.AI</span></span></span></a>
+      <p class="footer-tagline">Software, automation, and digital growth for businesses ready to give their teams time back.</p>
+      <p class="footer-copy">© <span data-year="">2026</span> Synaptro.AI. All rights reserved.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="/services/#mvp-development">MVP in 15 Days</a></li>
+        <li><a href="/services/static-website-development/">Static Websites</a></li>
+        <li><a href="/services/dynamic-website-development/">Dynamic Websites &amp; Web Apps</a></li>
+        <li><a href="/services/#ai-consulting">AI Consulting</a></li>
+        <li><a href="/services/#automation">Automation &amp; AI Agents</a></li>
+        <li><a href="/services/#data-engineering">Data Engineering &amp; BI</a></li>
+        <li><a href="/services/#ai-seo">AI SEO &amp; LLM Visibility</a></li>
+        <li><a href="/services/#digital-marketing">Digital Marketing</a></li>
+        <li><a href="/services/#cloud-devops">Cloud &amp; DevOps</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="/ai-demos/">AI Demos</a></li>
+        <li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        
+      <li><a href="/pricing/">Project pricing</a></li></ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a class="footer-mail" href="mailto:sales@synaptro.in">sales@synaptro.in <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <a class="footer-mail footer-book" href="https://calendly.com/skandbuilds/30min" target="_blank" rel="noopener">Book a 30-minute call <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <p class="footer-loc">India · Serving clients worldwide</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar"><a class="btn btn-hero btn-block" href="/contact/">Get a Free Consultation</a></div>
+<script src="/js/main.js"></script>
+  
+
+</body></html>

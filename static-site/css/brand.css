@@ -300,6 +300,26 @@ html.lenis.lenis-stopped { overflow:clip; }
 .guide-filter label{display:grid;gap:.3rem;font-size:.9rem;font-weight:600;flex:1 1 13rem;}
 .guide-filter input,.guide-filter select,.guide-pages button{font:inherit;padding:.65rem .9rem;border:1px solid hsl(var(--border));border-radius:.6rem;color:hsl(var(--foreground));background:hsl(var(--card));}
 .guide-pages{justify-content:center;}.guide-pages button:disabled{opacity:.5;}
-.guide-filter[hidden],.guide-pages[hidden],.posts-grid .post-card[hidden]{display:none}
+.guide-filter[hidden],.guide-pages[hidden],.posts-grid .post-card[hidden],.featured-post[hidden]{display:none}
 .field-note .note-photo{width:100%;max-height:20rem;object-fit:cover;margin-block:1.5rem;}
 .field-note .measure-box{background:hsl(var(--secondary));border-radius:1rem;padding:1.4rem;}
+
+/* Walkthrough controls */
+.buyer-steps {display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem clamp(.85rem,3vw,1.6rem);border-block:1px solid #ffffff22;flex-shrink:0;}
+.buyer-steps button,.buyer-action,.buyer-result-next{font:600 .92rem/1.35 Inter,Arial,sans-serif;min-height:44px;border-radius:2rem;cursor:pointer;}
+.buyer-steps button{background:transparent;color:#bdd0dc;padding:.55rem .9rem;}
+.buyer-steps button[aria-current]{background:#c8e6dc;color:#183d37;}
+.buyer-panel{max-width:46rem;margin:auto;padding:clamp(.5rem,2.5vw,2rem);color:#eaf4f0;}
+.buyer-panel .buyer-kicker{color:#aed0c3;font-size:.9rem;margin-bottom:.5rem;}
+.buyer-panel h3{color:#fff;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.12;margin-bottom:1.4rem;}
+.buyer-panel dl{display:grid;gap:.4rem;margin-bottom:1.4rem;}
+.buyer-panel dt{font-weight:650;color:#bcd6cf;}
+.buyer-panel dd{margin:0 0 .75rem;line-height:1.55;}
+.buyer-action,.buyer-result-next{padding:.65rem 1.1rem;background:#d9eee4;color:#203d39;}
+#dm-stages[hidden],#dm-reset[hidden]{display:none}
+.menu-feature.menu-text-feature{min-height:9rem;background:linear-gradient(135deg,#223b43,#345e62);}
+.menu-feature.menu-text-feature::before{display:none}
+.menu-text-feature span{font-size:1.5rem;max-width:12ch;}
+.brand-lockup{letter-spacing:-.065em;}
+.field-note header{border-bottom:2px solid hsl(var(--primary));}
+@media(max-height:550px){.buyer-steps{padding-block:.2rem}.buyer-steps button{min-height:36px}}

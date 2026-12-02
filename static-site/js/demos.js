@@ -445,6 +445,68 @@
   var currentId = null;
   var lastFocus = null;
 
+const buyerScenarios = {
+    sales:["Qualify a new enquiry","A lead record and conversation history","A qualification summary for your sales rep","Time to a useful first reply"],
+    support:["Resolve an order enquiry","A support ticket and order history","A draft response and a route for exceptions","Resolution time and reopened tickets"],
+    document:["Extract a record from a document","A sample document and required field list","Extracted values for comparison with the source","Fields accepted without correction"],
+    voice:["Coordinate a scheduling call","A call script and appointment rules","A call summary and booking for confirmation","Confirmed appointments per call"],
+    analyst:["Answer a business question","A dataset and agreed KPI definitions","A chart and explanation to verify against the data","Time to a verified answer"],
+    research:["Prepare an account brief","A target account and research criteria","A brief for sales to verify before outreach","Research minutes per verified account"],
+    workflow:["Route a request to its owner","A trigger, task owner, and approval rules","An assigned task with its action history","Time from intake to owner acceptance"],
+    recruiting:["Review candidates against a role brief","Explicit job criteria and candidate materials","Evidence for a recruiter to review before a hiring decision","Reviewer time and incorrect matches"],
+    email:["Triage a shared inbox","Incoming messages and escalation rules","A suggested category and owner for each message","Messages routed correctly on first review"],
+    invoice:["Check an invoice before posting","An invoice, purchase order, and matching rules","A reconciliation record with exceptions for finance","Minutes per approved invoice"],
+    meeting:["Give meeting actions an owner","A consented transcript and participant list","A draft action list for participants to confirm","Actions still missing an owner after review"],
+    content:["Move a brief toward editorial approval","A brief, approved sources, and brand guidance","A draft for an editor to approve before publication","Editing time per approved draft"],
+    fraud:["Prioritize transactions for investigation","Transaction examples and investigation rules","Flagged records for an investigator to verify","False alarms per reviewed case"],
+    forecast:["Compare demand scenarios","Sales history, stock availability, and planning horizon","A forecast to check against purchasing constraints","Forecast error over comparable periods"],
+    reviews:["Prepare a customer review response","Sample reviews and your response policy","A reply draft for staff approval","Time to a reviewed reply"],
+    onboarding:["Coordinate a starter checklist","A start date, role, dependencies, and task owners","A plan with actions assigned to people","Outstanding tasks on the start date"],
+    proposal:["Scope a proposal from a customer brief","Requirements, rate card, and assumptions","A proposal draft for commercial approval","Time from brief to approved proposal"],
+    churn:["Prioritize accounts for a check-in","Usage trends, renewal dates, and account history","Suggested follow-ups for an account manager","Timely outreach on verified at-risk accounts"]
+  };
+  const journey = document.createElement("nav");
+  journey.className = "buyer-steps";
+  journey.setAttribute("aria-label","Demo walkthrough");
+  for (const [key,label] of [["brief","Scenario"],["sample","Try workflow"],["plan","Pilot plan"]]) {
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.step=key;
+    button.textContent=label;
+    button.addEventListener("click",()=>showBuyerStep(key));
+    journey.appendChild(button);
+  }
+  stagesEl.before(journey);
+  function showBuyerStep(step) {
+    runToken++;
+    for (const button of journey.children) {
+      if (button.dataset.step===step) button.setAttribute("aria-current","step");
+      else button.removeAttribute("aria-current");
+    }
+    catEl.textContent = DEMOS[currentId].cat + (step === "sample" ? " ? Sample data" : "");
+    stagesEl.hidden=step!=="sample";
+    document.getElementById("dm-reset").hidden=step!=="sample";
+    bodyEl.scrollTop=0;
+    if (step==="sample") { startDemo(); return; }
+    const [task,input,outcome,metric]=buyerScenarios[currentId];
+    const brief=step==="brief";
+    bodyEl.innerHTML='<section class="buyer-panel"><p class="buyer-kicker"></p><h3></h3><dl><dt></dt><dd></dd><dt></dt><dd></dd></dl><button type="button" class="buyer-action"></button></section>';
+    const panel=bodyEl.firstElementChild;
+    panel.querySelector(".buyer-kicker").textContent=brief?"Sample scenario":"Scoping your pilot";
+    panel.querySelector("h3").textContent=task;
+    const labels=panel.querySelectorAll("dt"),values=panel.querySelectorAll("dd");
+    labels[0].textContent=brief?"What goes in":"Bring to the scoping call";
+    values[0].textContent=input;
+    labels[1].textContent=brief?"What to look for":"Measure during the pilot";
+    values[1].textContent=brief?outcome:metric+". Compare manual and assisted work, including time spent on review.";
+    const action=panel.querySelector("button");
+    action.textContent=brief?"Run the sample workflow":"Request a scoped quote";
+    action.addEventListener("click", () => {
+      if (!brief) { location.assign(ctaEl.href); return; }
+      showBuyerStep("sample");
+      journey.querySelector('[data-step="sample"]').focus();
+    });
+  }
   function setStage(n) {
     Array.prototype.forEach.call(stagesEl.querySelectorAll(".dm-stage"), function (s) {
       var i = +s.getAttribute("data-stage");
@@ -462,7 +524,7 @@
     titleEl.textContent = demo.title;
     descEl.textContent = demo.desc;
     syncShell();
-    startDemo();
+    showBuyerStep("brief");
   }
 
   function openDemo(id) {
@@ -555,7 +617,28 @@
   }
   function showOutcome(ctx) {
     var o = ctx.qs("[data-outcome]");
-    if (o) o.classList.add("on");
+    if (o) {
+      if (!o.classList.contains("on")) {
+        document.dispatchEvent(new CustomEvent("demo-completed", { detail: currentId }));
+      }
+      o.classList.add("on");
+      if (!o.querySelector(".buyer-result-next")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "buyer-result-next";
+        button.textContent = "See the pilot plan";
+        button.addEventListener("click", () => {
+          showBuyerStep("plan");
+          journey.querySelector('[data-step="plan"]').focus();
+        });
+        o.appendChild(button);
+        const calculator = document.createElement("a");
+        calculator.href = "/tools/automation-savings/";
+        calculator.textContent = "Estimate your savings";
+        calculator.className = "buyer-result-next";
+        o.appendChild(calculator);
+      }
+    }
     ctx.stage(3);
   }
   function chatTyping() {
@@ -1994,14 +2077,14 @@
     '<span class="dm-count" data-dm-count></span>' +
     '<button type="button" class="dm-btn-ghost" data-dm-step="1" aria-label="Next demo">' + I.arrow + "</button>" +
     '<span class="dm-keys" aria-hidden="true">or use ← → keys</span></div>' +
-    '<a class="dm-cta" data-dm-cta href="/contact/">Build this for my business' + I.arrow + "</a>";
+    '<a class="dm-cta" data-dm-cta href="/contact/">Discuss this workflow' + I.arrow + "</a>";
   overlay.querySelector(".dm-modal").appendChild(foot);
   var countEl = foot.querySelector("[data-dm-count]");
   var ctaEl = foot.querySelector("[data-dm-cta]");
 
   function syncShell() {
     countEl.textContent = order.indexOf(currentId) + 1 + " / " + order.length;
-    ctaEl.href = "/contact/?interest=" + encodeURIComponent(DEMOS[currentId].title);
+    ctaEl.href = "/contact/?" + new URLSearchParams({interest: DEMOS[currentId].title, goal: buyerScenarios[currentId][3]});
     // Keep the address shareable: /ai-demos/?demo=<id> reopens this demo.
     try { history.replaceState(null, "", currentId && overlay.classList.contains("open") ? "?demo=" + currentId : window.location.pathname); } catch (e) { /* file:// preview */ }
   }
