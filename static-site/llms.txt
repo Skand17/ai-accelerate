@@ -31,7 +31,7 @@ Key facts:
 - [Static vs Dynamic Websites](https://synaptro.in/blog/static-vs-dynamic-website/): How to choose the right architecture for your business
 - [How Much Does a Website Cost in 2026?](https://synaptro.in/blog/website-cost-guide-2026/): Honest pricing tiers and hidden costs
 - [How to Launch an MVP in 15 Days](https://synaptro.in/blog/launch-mvp-in-15-days/): Our exact sprint process
-- [AI SEO in 2026](https://synaptro.in/blog/ai-seo-llm-visibility-2026/): Ranking on Google and getting cited by AI assistants
+- [AI SEO in 2026](https://synaptro.in/blog/ai-seo-llm-visibility-2026/): Checking indexing, search performance and assistant referrals
 - [10 Business Processes to Automate with AI](https://synaptro.in/blog/business-processes-to-automate-with-ai/): Highest-ROI automation opportunities
 - [Power BI vs Tableau](https://synaptro.in/blog/power-bi-vs-tableau/): Which dashboard tool fits your business
 - [How to Launch an Online Course Platform](https://synaptro.in/blog/launch-online-course-platform/): Videos, PDFs, payments, and costs
