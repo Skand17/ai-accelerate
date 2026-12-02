@@ -79,7 +79,7 @@ a .brand-lockup img,.dark a .brand-lockup img { width:2.45rem; height:2.45rem; o
 .demo-card[hidden] { display:none; }
 .demo-card .demo-preview { order:-1; margin:0 0 1rem; border-radius:.7rem; border-color:#314568; background:#12203c; }
 .demo-card .demo-cat { text-align:left; color:hsl(var(--primary)); font-size:.8rem; }
-.demo-card h3 { font-size:1.35rem; letter-spacing:-.04em; }
+.demo-card h2 { font-size:1.35rem; letter-spacing:-.04em; }
 .demo-card>p { font-size:1rem; }
 .demo-card .demo-try { margin-top:auto; align-self:start; background:hsl(var(--secondary)); padding:.48rem .85rem; border-radius:2rem; font-size:.9rem; }
 .demo-card:is(:hover,:focus-visible) .demo-try { background:#2045dd; color:white; }
@@ -91,7 +91,7 @@ html { scroll-behavior:smooth; }
 @media(max-width:760px){.opening-grid,.price-grid,.reading-layout,.featured-post { grid-template-columns:1fr; }.opening-art img { height:12rem; }.featured-post>div{padding:0 1.5rem 2rem}.guide-cover{height:14rem;min-height:0}.article-contents{position:static}.article-photo{aspect-ratio:1.8}.library-tools input{flex-basis:100%}.article h1{font-size:clamp(2.4rem,8vw,3.8rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
 
-.featured-post h2,.footer h4,.landing-hero-grid>div:first-child h1 { color:#fff; }
+.featured-post h2,.footer h2,.landing-hero-grid>div:first-child h1 { color:#fff; }
 .mega-panel { background:hsl(var(--card)); }
 .demo-card .demo-preview { min-height:10.75rem; }
 .library-tools input:focus-visible { outline:2px solid hsl(var(--primary)); outline-offset:2px; }
@@ -142,9 +142,9 @@ html { scroll-behavior:smooth; }
 .sector-photo { overflow:hidden; border-radius:.9rem; background:hsl(var(--secondary)); }
 .sector-photo img { display:block; width:100%; height:auto; aspect-ratio:1.46; object-fit:cover; }
 .sector-index .sector-photo img { aspect-ratio:1.95; }
-.sector-card h3 { font:600 clamp(1.25rem,2vw,1.8rem)/1.15 Inter,Arial,sans-serif; letter-spacing:-.045em; margin:1rem 0 .45rem; }
+.sector-card :is(h2,h3) { font:600 clamp(1.25rem,2vw,1.8rem)/1.15 Inter,Arial,sans-serif; letter-spacing:-.045em; margin:1rem 0 .45rem; }
 .sector-card p { color:hsl(var(--muted-foreground)); line-height:1.55; max-width:38ch; }
-.sector-card:is(:hover,:focus-visible) h3,.sector-work a:not(.btn),.sector-back { color:hsl(var(--primary)); text-decoration:underline; text-underline-offset:.25em; }
+.sector-card:is(:hover,:focus-visible) :is(h2,h3),.sector-work a:not(.btn),.sector-back { color:hsl(var(--primary)); text-decoration:underline; text-underline-offset:.25em; }
 .sector-home { border-top:1px solid hsl(var(--border)); }
 .sector-back { display:table; margin-bottom:1.75rem; font-size:.95rem; }
 .sector-work { padding-block:clamp(3rem,6vw,6rem); }
@@ -289,7 +289,7 @@ html.lenis.lenis-stopped { overflow:clip; }
 .demos-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:clamp(1rem,2vw,2rem); }
 .demo-card { padding:0 0 1.3rem;overflow:hidden; border:1px solid hsl(var(--border)); background:hsl(var(--card)); }
 .demo-card>:is(.demo-card-top,h3,p,.demo-try){margin-inline:1.25rem;}
-.demo-card h3{font-size:clamp(1.28rem,2vw,1.65rem);line-height:1.15;}
+.demo-card h2{font-size:clamp(1.28rem,2vw,1.65rem);line-height:1.15;}
 .demo-cover{position:relative;overflow:hidden;background:hsl(var(--secondary));margin-bottom:1.15rem;}
 .demo-cover img{width:100%;display:block;aspect-ratio:1.8;object-fit:cover;}
 .demo-play{position:absolute;right:.85rem;bottom:.85rem;display:grid;place-items:center;width:2.65rem;height:2.65rem;border-radius:50%;background:#faf9f4;color:#16383a;box-shadow:0 2px 10px #172b302b;}
@@ -323,3 +323,7 @@ html.lenis.lenis-stopped { overflow:clip; }
 .brand-lockup{letter-spacing:-.065em;}
 .field-note header{border-bottom:2px solid hsl(var(--primary));}
 @media(max-height:550px){.buyer-steps{padding-block:.2rem}.buyer-steps button{min-height:36px}}
+
+.studio-art picture { display:block; width:100%; height:100%; }
+.campaign-preference { padding-block:1rem; color:#c7d4eb; font-size:.875rem; }
+.campaign-preference label { display:inline-flex; align-items:center; gap:.5rem; min-height:24px; cursor:pointer; }

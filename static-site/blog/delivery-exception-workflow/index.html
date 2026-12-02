@@ -26,15 +26,14 @@
     <meta name="twitter:image" content="https://synaptro.in/assets/features/delivery-exception-workflow.webp">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="/assets/features/delivery-exception-workflow.webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" media="(min-width: 761px)" crossorigin>
     <link rel="stylesheet" href="/css/styles.css">
     <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 
-    <script defer="" src="https://shown.io/metrics/Bm3BwdmR8r" type="text/javascript"></script>
+    
     <!-- Google tag (gtag.js) -->
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T9KJFV2EQP"></script>
+    
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -106,7 +105,7 @@
     <a class="back-link" href="/blog/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> All articles</a>
     <span class="article-category">Logistics &amp; distribution</span>
     <h1>Build a delivery exception queue for dispatch</h1>
-    <div class="article-meta"><a href="/about/">Synaptro.AI Team</a><time datetime="2026-12-01">December 1, 2026</time><span>2 min read</span></div><img class="article-photo" src="/assets/features/delivery-exception-workflow.webp" width="510" height="338" alt="A dispatcher reviewing orders in a warehouse">
+    <div class="article-meta"><a href="/about/">Synaptro.AI Team</a><time datetime="2026-12-01">December 1, 2026</time><span>2 min read</span></div><img fetchpriority="high" class="article-photo" src="/assets/features/delivery-exception-workflow.webp" width="510" height="338" alt="A dispatcher reviewing orders in a warehouse">
     <div class="reading-layout"><nav class="article-contents" aria-label="Article contents"><b>In this guide</b><a href="#step-0">Choose one exception to pilot</a><a href="#step-1">Assign the next decision</a><a href="#step-2">Control customer updates</a><a href="#step-3">Check for quieter failures</a></nav><div class="article-body"><p>Give dispatchers one place to handle missed deliveries, changing arrival times, and customer updates.</p><h2 id="step-0">Choose one exception to pilot</h2><p>Start with failed first delivery attempts. For each attempt capture the shipment reference, attempt time, reason, and source. A second scan for the same attempt should update its case instead of opening another.</p><h2 id="step-1">Assign the next decision</h2><p>A bad address needs customer input. A closed loading bay needs a new delivery window. Route each case to a named owner with the information required to act, and record when they should check back.</p><h2 id="step-2">Control customer updates</h2><p>Send a revised arrival window only after dispatch confirms it. Keep the original estimate and the update together so the support team can explain what changed without calling the driver again.</p><h2 id="step-3">Check for quieter failures</h2><p>Compare open cases against yesterday’s failed scans. Review unresolved cases by age and count repeat attempts per shipment. A shrinking queue is only useful when shipments are actually reaching customers.</p><p><a href="/industries/logistics/">Explore services for logistics &amp; distribution</a></p><nav class="resource-links" aria-label="Related resources"><a href="/workflows/delivery-exceptions/">Explore AI exception triage</a></nav></div></div>
     <div class="article-cta border-glow card-gradient">
       <h2>Want this done for you?</h2>
@@ -148,7 +147,7 @@
       <p class="footer-copy">© <span data-year="">2026</span> Synaptro.AI. All rights reserved.</p>
     </div>
     <div>
-      <h4>Services</h4>
+      <h2>Services</h2>
       <ul class="footer-links">
         <li><a href="/services/#mvp-development">MVP in 15 Days</a></li>
         <li><a href="/services/static-website-development/">Static Websites</a></li>
@@ -162,7 +161,7 @@
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul class="footer-links">
         <li><a href="/ai-demos/">AI Demos</a></li>
         <li><a href="/industries/">Industries</a></li><li><a href="/about/">About</a></li>
@@ -172,12 +171,13 @@
       <li><a href="/pricing/">Project pricing</a></li></ul>
     </div>
     <div>
-      <h4>Connect</h4>
+      <h2>Connect</h2>
       <a class="footer-mail" href="mailto:sales@synaptro.in">sales@synaptro.in <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       <a class="footer-mail footer-book" href="https://calendly.com/skandbuilds/30min" target="_blank" rel="noopener">Book a 30-minute call <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       <p class="footer-loc">India · Serving clients worldwide</p>
     </div>
   </div>
+<div class="container campaign-preference" hidden><label><input type="checkbox"> Allow Shown campaign measurement on this browser</label></div>
 </footer>
 
 <div class="mobile-cta-bar"><a class="btn btn-hero btn-block" href="/contact/">Get a Free Consultation</a></div>

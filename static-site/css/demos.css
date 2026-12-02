@@ -58,7 +58,7 @@
 .demo-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.875rem; }
 .demo-num { font-family: 'Sora', sans-serif; font-size: 0.8125rem; font-weight: 700; color: hsl(var(--primary)); }
 .demo-cat { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); text-align: right; }
-.demo-card h3 { font-size: 1.0625rem; margin-bottom: 0.375rem; transition: color 0.2s ease; }
+.demo-card h2 { font-size: 1.0625rem; margin-bottom: 0.375rem; transition: color 0.2s ease; }
 .demo-card:hover h3 { color: hsl(var(--primary)); }
 .demo-card > p { font-size: 0.8125rem; line-height: 1.55; color: hsl(var(--muted-foreground)); margin-bottom: 1rem; }
 .demo-try {
@@ -509,7 +509,7 @@ body.dm-lock { overflow: hidden; }
 .demos-grid .demo-card:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
 .demos-grid .demo-card .demo-preview { min-height: 12.5rem; border-radius: 0.9rem; }
 .demos-grid .demo-card .demo-card-top { align-items: center; margin-bottom: 0.6rem; }
-.demos-grid .demo-card h3 { font-size: 1.45rem; }
+.demos-grid .demo-card h2 { font-size: 1.45rem; }
 .demos-grid .demo-card > p { margin-bottom: 1.1rem; }
 .demos-grid .demo-card .demo-try { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; font-weight: 600; }
 .demos-grid .demo-card .demo-try::before { content: ""; border-left: 0.5rem solid currentColor; border-block: 0.33rem solid transparent; }

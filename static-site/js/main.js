@@ -31,6 +31,42 @@
     });
   });
 
+  // Events queue in dataLayer until the visitor first interacts with the page;
+  // the Google tag then loads and sends them, page view included.
+  if (typeof window.gtag === "function") {
+    const signals = ["scroll", "pointerdown", "pointermove", "keydown", "touchstart"];
+    function loadAnalytics() {
+      signals.forEach(name => window.removeEventListener(name, loadAnalytics));
+      const tag = document.createElement("script");
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=G-T9KJFV2EQP";
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+    signals.forEach(name => window.addEventListener(name, loadAnalytics, { passive: true }));
+  }
+
+  const preference = document.querySelector(".campaign-preference");
+  if (preference) {
+    const checkbox = preference.querySelector("input");
+    const key = "synaptro_shown_measurement";
+    function loadCampaignTag() {
+      const tag = document.createElement("script");
+      tag.src = "https://shown.io/metrics/Bm3BwdmR8r";
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+    try {
+      checkbox.checked = localStorage.getItem(key) === "yes";
+      preference.hidden = false;
+      if (checkbox.checked) loadCampaignTag();
+      checkbox.addEventListener("change", function () {
+        localStorage.setItem(key, checkbox.checked ? "yes" : "no");
+        if (checkbox.checked) loadCampaignTag();
+        else location.reload();
+      });
+    } catch { /* The optional tag stays off if storage is unavailable. */ }
+  }
+
   var SITE_EMAIL = "sales@synaptro.in";
   var FORMSPREE_URL = "https://formspree.io/f/maewllyl";
 
@@ -56,7 +92,8 @@
       navbar.classList.toggle("scrolled", window.scrollY > 20);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    // Read the scroll position after the first frame so it does not force layout.
+    requestAnimationFrame(function () { setTimeout(onScroll); });
   }
 
   /* ---------- Desktop service navigation ---------- */

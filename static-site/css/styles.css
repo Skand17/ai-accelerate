@@ -1,3 +1,8 @@
+/* Keep first visits on narrow screens independent of web font downloads. */
+@media (min-width: 761px) {
+@font-face { font-family: Inter; src: url('/assets/fonts/inter.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: optional; }
+@font-face { font-family: Sora; src: url('/assets/fonts/sora.woff2') format('woff2'); font-style: normal; font-weight: 100 800; font-display: optional; }
+}
 /* ==========================================================================
    Synaptro.AI — hand-written stylesheet (no frameworks, no build step).
    Design system ported from the original React/Tailwind site:
@@ -811,7 +816,7 @@ body.drawer-open .drawer { transform: translateX(0); }
 .footer-logo img { height: 3rem; width: auto; }
 .footer-tagline { font-size: 0.875rem; color: hsl(var(--muted-foreground)); line-height: 1.6; margin-bottom: 1rem; }
 .footer-copy { font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
-.footer h4 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; font-family: 'Inter', sans-serif; }
+.footer h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; font-family: 'Inter', sans-serif; }
 .footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
 .footer-links a { font-size: 0.875rem; color: hsl(var(--muted-foreground)); transition: color 0.2s ease; }
 .footer-links a:hover { color: hsl(var(--foreground)); }
